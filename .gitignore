@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.rag_kv_cache/
+.rag_kv_cache_smoke/
+reports/*
+!reports/live_benchmark/
+*.pyc
+.DS_Store
+.ruff_cache/
+*.egg-info/
+dist/
+build/

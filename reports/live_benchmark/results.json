@@ -1,0 +1,3715 @@
+{
+  "meta": {
+    "model_id": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+    "aux_model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "recompute_ratio": 0.15,
+    "num_layers": 28,
+    "num_kv_heads": 4,
+    "head_dim": 128,
+    "dtype_bytes": 2,
+    "timestamp": "2026-11-28T18:52:47.480469+00:00"
+  },
+  "multihop": {
+    "ingest": {
+      "num_docs": 20,
+      "num_chunks": 20,
+      "embed_ms": 472.93037499912316,
+      "prewarm_ms": 6754.975915999239
+    },
+    "strategies": {
+      "full_prefill": {
+        "mean_timings": {
+          "embed_ms": 4.0502814995306835,
+          "search_ms": 0.09385412477058708,
+          "rerank_ms": 97.5263491250189,
+          "kv_load_ms": 0.0,
+          "select_ms": 0.0,
+          "prefill_ms": 2416.537041625361,
+          "ttft_ms": 2518.207526374681,
+          "decode_ms": 393.65895324908706,
+          "total_ms": 2911.866479623768
+        },
+        "mean_ttft_ms": 2518.207526374681,
+        "mean_prefill_stage_ms": 2416.537041625361,
+        "mean_recompute_ratio": 1.0,
+        "em": 0.0,
+        "contains": 0.875,
+        "f1": 0.30624375624375627,
+        "rouge_l": 0.30624375624375627,
+        "token_agreement": 1.0,
+        "kl_divergence": 0.0,
+        "top1_match": 1.0,
+        "top5_overlap": 1.0,
+        "cases": [
+          {
+            "case_id": "mh_1_kestrel",
+            "question": "What emergency failover port must Project Kestrel bind its drain socket to?",
+            "gold_answer": "9472",
+            "answer_text": "Project Kestrel must bind its drain socket to emergency failover port 9472.",
+            "total_tokens": 1392,
+            "recomputed_tokens": 1392,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 3.732791999937035,
+              "search_ms": 0.4912920012429822,
+              "rerank_ms": 102.65491699828999,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2277.9226250022475,
+              "ttft_ms": 2384.8016260017175,
+              "decode_ms": 372.02233399875695,
+              "total_ms": 2756.8239600004745
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.15384615384615385,
+            "rouge_l": 0.15384615384615385,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_2_zephyr",
+            "question": "What compaction memory cap per host applies to Service Zephyr-DB's storage engine?",
+            "gold_answer": "64 GB",
+            "answer_text": "Service Zephyr-DB's storage engine, AmberKV, restricts concurrent background SSTable compaction memory to a strict compaction cap of 64 GB per host.",
+            "total_tokens": 1327,
+            "recomputed_tokens": 1327,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 3.8440419994003605,
+              "search_ms": 0.02870800017262809,
+              "rerank_ms": 95.3380829996604,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2165.7254170022497,
+              "ttft_ms": 2264.936250001483,
+              "decode_ms": 635.7723749970319,
+              "total_ms": 2900.708624998515
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.18181818181818182,
+            "rouge_l": 0.18181818181818182,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_3_inc719",
+            "question": "What quorum authorization code is needed to restore state for Incident INC-719?",
+            "gold_answer": "881420",
+            "answer_text": "Quorum authorization code 881420.",
+            "total_tokens": 1376,
+            "recomputed_tokens": 1376,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 3.895916997862514,
+              "search_ms": 0.04533299943432212,
+              "rerank_ms": 89.28958400065312,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2393.7627489976876,
+              "ttft_ms": 2486.9935829956376,
+              "decode_ms": 226.78720799740404,
+              "total_ms": 2713.7807909930416
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_4_triton",
+            "question": "What quantization group size does the Triton-Lite inference pool use?",
+            "gold_answer": "128",
+            "answer_text": "128 elements",
+            "total_tokens": 1331,
+            "recomputed_tokens": 1331,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 4.828417000680929,
+              "search_ms": 0.03354099681018852,
+              "rerank_ms": 102.11029199854238,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2421.7785420005384,
+              "ttft_ms": 2528.750791996572,
+              "decode_ms": 93.27587499865331,
+              "total_ms": 2622.0266669952252
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.6666666666666666,
+            "rouge_l": 0.6666666666666666,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_5_meridian",
+            "question": "What is the maximum prefetch batch size for Pipeline Meridian's queue broker?",
+            "gold_answer": "512",
+            "answer_text": "512 messages per worker.",
+            "total_tokens": 1295,
+            "recomputed_tokens": 1295,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 3.904834000422852,
+              "search_ms": 0.06504200064227916,
+              "rerank_ms": 91.4882500001113,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2418.8604170012695,
+              "ttft_ms": 2514.318543002446,
+              "decode_ms": 141.30095800283016,
+              "total_ms": 2655.619501005276
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_6_aegis",
+            "question": "What single-tenant burst throughput limit applies to Gateway Aegis-Edge?",
+            "gold_answer": "2400 requests per second",
+            "answer_text": "The Cobalt-TB rate limiter module caps single-tenant burst throughput at 2400 requests per second before returning HTTP 429.",
+            "total_tokens": 1283,
+            "recomputed_tokens": 1283,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 3.6319999999250285,
+              "search_ms": 0.030125000193947926,
+              "rerank_ms": 90.03979200133472,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2410.2256250007486,
+              "ttft_ms": 2503.9275420022022,
+              "decode_ms": 561.3308749998396,
+              "total_ms": 3065.258417002042
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.38095238095238093,
+            "rouge_l": 0.38095238095238093,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_7_chronos",
+            "question": "What idle TTL does Scheduler Chronos-V2's eviction policy use for cold KV blocks?",
+            "gold_answer": "1800 seconds",
+            "answer_text": "Scheduler Chronos-V2's eviction policy does not specify an idle TTL for cold KV blocks. The context provided for Chronos-V2 does not include details about its eviction policy for cold KV blocks.",
+            "total_tokens": 1313,
+            "recomputed_tokens": 1313,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 4.174082998360973,
+              "search_ms": 0.026292000256944448,
+              "rerank_ms": 99.3874580017291,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2618.07774999761,
+              "ttft_ms": 2721.6655829979572,
+              "decode_ms": 717.2093339977437,
+              "total_ms": 3438.874916995701
+            },
+            "em": 0.0,
+            "contains": 0.0,
+            "f1": 0.0,
+            "rouge_l": 0.0,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_8_watchtower",
+            "question": "What is the secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower?",
+            "gold_answer": "12 minutes",
+            "answer_text": "The secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower is 12 minutes.",
+            "total_tokens": 1301,
+            "recomputed_tokens": 1301,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 4.390166999655776,
+              "search_ms": 0.030499999411404133,
+              "rerank_ms": 109.90241699983017,
+              "kv_load_ms": 0.0,
+              "select_ms": 0.0,
+              "prefill_ms": 2625.9432080005354,
+              "ttft_ms": 2740.2662919994327,
+              "decode_ms": 401.5726670004369,
+              "total_ms": 3141.8389589998696
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.2666666666666667,
+            "rouge_l": 0.2666666666666667,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          }
+        ],
+        "speedup_vs_full": 1.0
+      },
+      "prefix_cache": {
+        "mean_timings": {
+          "embed_ms": 4.0502814995306835,
+          "search_ms": 0.09385412477058708,
+          "rerank_ms": 97.5263491250189,
+          "kv_load_ms": 2.4201406254178437,
+          "select_ms": 0.0,
+          "prefill_ms": 2727.982463249191,
+          "ttft_ms": 2832.073088623929,
+          "decode_ms": 392.67920312477145,
+          "total_ms": 3224.7522917487004
+        },
+        "mean_ttft_ms": 2832.073088623929,
+        "mean_prefill_stage_ms": 2730.4026038746088,
+        "mean_recompute_ratio": 0.9787459335213199,
+        "em": 0.0,
+        "contains": 0.875,
+        "f1": 0.30624375624375627,
+        "rouge_l": 0.30624375624375627,
+        "token_agreement": 1.0,
+        "kl_divergence": 0.0,
+        "top1_match": 1.0,
+        "top5_overlap": 1.0,
+        "cases": [
+          {
+            "case_id": "mh_1_kestrel",
+            "question": "What emergency failover port must Project Kestrel bind its drain socket to?",
+            "gold_answer": "9472",
+            "answer_text": "Project Kestrel must bind its drain socket to emergency failover port 9472.",
+            "total_tokens": 1392,
+            "recomputed_tokens": 1392,
+            "recompute_ratio_actual": 1.0,
+            "timings": {
+              "embed_ms": 3.732791999937035,
+              "search_ms": 0.4912920012429822,
+              "rerank_ms": 102.65491699828999,
+              "kv_load_ms": 0.02912499985541217,
+              "select_ms": 0.0,
+              "prefill_ms": 2679.636290999042,
+              "ttft_ms": 2786.5444169983675,
+              "decode_ms": 367.74741699991864,
+              "total_ms": 3154.291833998286
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.15384615384615385,
+            "rouge_l": 0.15384615384615385,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_2_zephyr",
+            "question": "What compaction memory cap per host applies to Service Zephyr-DB's storage engine?",
+            "gold_answer": "64 GB",
+            "answer_text": "Service Zephyr-DB's storage engine, AmberKV, restricts concurrent background SSTable compaction memory to a strict compaction cap of 64 GB per host.",
+            "total_tokens": 1327,
+            "recomputed_tokens": 1295,
+            "recompute_ratio_actual": 0.975885455915599,
+            "timings": {
+              "embed_ms": 3.8440419994003605,
+              "search_ms": 0.02870800017262809,
+              "rerank_ms": 95.3380829996604,
+              "kv_load_ms": 1.5382499987026677,
+              "select_ms": 0.0,
+              "prefill_ms": 2638.9806660008617,
+              "ttft_ms": 2739.7297489987977,
+              "decode_ms": 641.4580410018971,
+              "total_ms": 3381.187790000695
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.18181818181818182,
+            "rouge_l": 0.18181818181818182,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_3_inc719",
+            "question": "What quorum authorization code is needed to restore state for Incident INC-719?",
+            "gold_answer": "881420",
+            "answer_text": "Quorum authorization code 881420.",
+            "total_tokens": 1376,
+            "recomputed_tokens": 1344,
+            "recompute_ratio_actual": 0.9767441860465116,
+            "timings": {
+              "embed_ms": 3.895916997862514,
+              "search_ms": 0.04533299943432212,
+              "rerank_ms": 89.28958400065312,
+              "kv_load_ms": 3.476292000414105,
+              "select_ms": 0.0,
+              "prefill_ms": 3061.0915840006783,
+              "ttft_ms": 3157.7987099990423,
+              "decode_ms": 246.52779199823271,
+              "total_ms": 3404.326501997275
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_4_triton",
+            "question": "What quantization group size does the Triton-Lite inference pool use?",
+            "gold_answer": "128",
+            "answer_text": "128 elements",
+            "total_tokens": 1331,
+            "recomputed_tokens": 1299,
+            "recompute_ratio_actual": 0.9759579263711495,
+            "timings": {
+              "embed_ms": 4.828417000680929,
+              "search_ms": 0.03354099681018852,
+              "rerank_ms": 102.11029199854238,
+              "kv_load_ms": 3.1437920006283093,
+              "select_ms": 0.0,
+              "prefill_ms": 2692.729832997429,
+              "ttft_ms": 2802.845874994091,
+              "decode_ms": 81.89908299755189,
+              "total_ms": 2884.744957991643
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.6666666666666666,
+            "rouge_l": 0.6666666666666666,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_5_meridian",
+            "question": "What is the maximum prefetch batch size for Pipeline Meridian's queue broker?",
+            "gold_answer": "512",
+            "answer_text": "512 messages per worker.",
+            "total_tokens": 1295,
+            "recomputed_tokens": 1263,
+            "recompute_ratio_actual": 0.9752895752895753,
+            "timings": {
+              "embed_ms": 3.904834000422852,
+              "search_ms": 0.06504200064227916,
+              "rerank_ms": 91.4882500001113,
+              "kv_load_ms": 2.838500000507338,
+              "select_ms": 0.0,
+              "prefill_ms": 2593.260666999413,
+              "ttft_ms": 2691.5572930010967,
+              "decode_ms": 145.5033749989525,
+              "total_ms": 2837.060668000049
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_6_aegis",
+            "question": "What single-tenant burst throughput limit applies to Gateway Aegis-Edge?",
+            "gold_answer": "2400 requests per second",
+            "answer_text": "The Cobalt-TB rate limiter module caps single-tenant burst throughput at 2400 requests per second before returning HTTP 429.",
+            "total_tokens": 1283,
+            "recomputed_tokens": 1251,
+            "recompute_ratio_actual": 0.9750584567420109,
+            "timings": {
+              "embed_ms": 3.6319999999250285,
+              "search_ms": 0.030125000193947926,
+              "rerank_ms": 90.03979200133472,
+              "kv_load_ms": 2.824208000674844,
+              "select_ms": 0.0,
+              "prefill_ms": 2518.223290997412,
+              "ttft_ms": 2614.7494159995404,
+              "decode_ms": 552.9980840001372,
+              "total_ms": 3167.7474999996775
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.38095238095238093,
+            "rouge_l": 0.38095238095238093,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_7_chronos",
+            "question": "What idle TTL does Scheduler Chronos-V2's eviction policy use for cold KV blocks?",
+            "gold_answer": "1800 seconds",
+            "answer_text": "Scheduler Chronos-V2's eviction policy does not specify an idle TTL for cold KV blocks. The context provided for Chronos-V2 does not include details about its eviction policy for cold KV blocks.",
+            "total_tokens": 1313,
+            "recomputed_tokens": 1281,
+            "recompute_ratio_actual": 0.9756283320639756,
+            "timings": {
+              "embed_ms": 4.174082998360973,
+              "search_ms": 0.026292000256944448,
+              "rerank_ms": 99.3874580017291,
+              "kv_load_ms": 2.6784580004459713,
+              "select_ms": 0.0,
+              "prefill_ms": 2752.6843740015465,
+              "ttft_ms": 2858.9506650023395,
+              "decode_ms": 695.2687920020253,
+              "total_ms": 3554.219457004365
+            },
+            "em": 0.0,
+            "contains": 0.0,
+            "f1": 0.0,
+            "rouge_l": 0.0,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_8_watchtower",
+            "question": "What is the secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower?",
+            "gold_answer": "12 minutes",
+            "answer_text": "The secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower is 12 minutes.",
+            "total_tokens": 1301,
+            "recomputed_tokens": 1269,
+            "recompute_ratio_actual": 0.9754035357417371,
+            "timings": {
+              "embed_ms": 4.390166999655776,
+              "search_ms": 0.030499999411404133,
+              "rerank_ms": 109.90241699983017,
+              "kv_load_ms": 2.8325000021141022,
+              "select_ms": 0.0,
+              "prefill_ms": 2887.252999997145,
+              "ttft_ms": 3004.4085839981562,
+              "decode_ms": 410.0310409994563,
+              "total_ms": 3414.4396249976126
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.2666666666666667,
+            "rouge_l": 0.2666666666666667,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.0,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          }
+        ],
+        "speedup_vs_full": 0.8891746249381751
+      },
+      "naive_splice": {
+        "mean_timings": {
+          "embed_ms": 4.0502814995306835,
+          "search_ms": 0.09385412477058708,
+          "rerank_ms": 97.5263491250189,
+          "kv_load_ms": 6.876848874526331,
+          "select_ms": 0.0,
+          "prefill_ms": 218.40540600078384,
+          "ttft_ms": 326.95273962463034,
+          "decode_ms": 198.10527087474838,
+          "total_ms": 525.0580104993787
+        },
+        "mean_ttft_ms": 326.95273962463034,
+        "mean_prefill_stage_ms": 225.28225487531017,
+        "mean_recompute_ratio": 0.0270446494624594,
+        "em": 0.25,
+        "contains": 0.875,
+        "f1": 0.5791666666666666,
+        "rouge_l": 0.5791666666666666,
+        "token_agreement": 0.24532085561497324,
+        "kl_divergence": 1.8452968637896772,
+        "top1_match": 0.5,
+        "top5_overlap": 0.675,
+        "cases": [
+          {
+            "case_id": "mh_1_kestrel",
+            "question": "What emergency failover port must Project Kestrel bind its drain socket to?",
+            "gold_answer": "9472",
+            "answer_text": "Emergency failover port 9472.",
+            "total_tokens": 1392,
+            "recomputed_tokens": 35,
+            "recompute_ratio_actual": 0.02514367816091954,
+            "timings": {
+              "embed_ms": 3.732791999937035,
+              "search_ms": 0.4912920012429822,
+              "rerank_ms": 102.65491699828999,
+              "kv_load_ms": 7.312875000934582,
+              "select_ms": 0.0,
+              "prefill_ms": 146.470166000654,
+              "ttft_ms": 260.6620420010586,
+              "decode_ms": 184.10570899868617,
+              "total_ms": 444.76775099974475
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 0.0,
+            "kl_divergence": 3.41988149579883,
+            "top1_match": 0.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_2_zephyr",
+            "question": "What compaction memory cap per host applies to Service Zephyr-DB's storage engine?",
+            "gold_answer": "64 GB",
+            "answer_text": "64 GB per host",
+            "total_tokens": 1327,
+            "recomputed_tokens": 38,
+            "recompute_ratio_actual": 0.028636021100226075,
+            "timings": {
+              "embed_ms": 3.8440419994003605,
+              "search_ms": 0.02870800017262809,
+              "rerank_ms": 95.3380829996604,
+              "kv_load_ms": 8.737249998375773,
+              "select_ms": 0.0,
+              "prefill_ms": 164.90608300227905,
+              "ttft_ms": 272.8541659998882,
+              "decode_ms": 94.05404099743464,
+              "total_ms": 366.90820699732285
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.6666666666666666,
+            "rouge_l": 0.6666666666666666,
+            "token_agreement": 0.0,
+            "kl_divergence": 2.2489585838735597,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_3_inc719",
+            "question": "What quorum authorization code is needed to restore state for Incident INC-719?",
+            "gold_answer": "881420",
+            "answer_text": "Quorum authorization code tied to Standby Vault VLT-308.",
+            "total_tokens": 1376,
+            "recomputed_tokens": 37,
+            "recompute_ratio_actual": 0.02688953488372093,
+            "timings": {
+              "embed_ms": 3.895916997862514,
+              "search_ms": 0.04533299943432212,
+              "rerank_ms": 89.28958400065312,
+              "kv_load_ms": 8.561124999687308,
+              "select_ms": 0.0,
+              "prefill_ms": 178.81141700127046,
+              "ttft_ms": 280.6033759989077,
+              "decode_ms": 324.8776670006919,
+              "total_ms": 605.4810429995996
+            },
+            "em": 0.0,
+            "contains": 0.0,
+            "f1": 0.0,
+            "rouge_l": 0.0,
+            "token_agreement": 0.23529411764705882,
+            "kl_divergence": 0.8955642089957498,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_4_triton",
+            "question": "What quantization group size does the Triton-Lite inference pool use?",
+            "gold_answer": "128",
+            "answer_text": "128 elements.",
+            "total_tokens": 1331,
+            "recomputed_tokens": 34,
+            "recompute_ratio_actual": 0.025544703230653644,
+            "timings": {
+              "embed_ms": 4.828417000680929,
+              "search_ms": 0.03354099681018852,
+              "rerank_ms": 102.11029199854238,
+              "kv_load_ms": 6.722624999383697,
+              "select_ms": 0.0,
+              "prefill_ms": 231.44274999867775,
+              "ttft_ms": 345.13762499409495,
+              "decode_ms": 108.55954100043164,
+              "total_ms": 453.6971659945266
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.6666666666666666,
+            "rouge_l": 0.6666666666666666,
+            "token_agreement": 0.6666666666666666,
+            "kl_divergence": 0.03922109022829425,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_5_meridian",
+            "question": "What is the maximum prefetch batch size for Pipeline Meridian's queue broker?",
+            "gold_answer": "512",
+            "answer_text": "512 messages per worker.",
+            "total_tokens": 1295,
+            "recomputed_tokens": 34,
+            "recompute_ratio_actual": 0.026254826254826256,
+            "timings": {
+              "embed_ms": 3.904834000422852,
+              "search_ms": 0.06504200064227916,
+              "rerank_ms": 91.4882500001113,
+              "kv_load_ms": 5.414333998487564,
+              "select_ms": 0.0,
+              "prefill_ms": 253.02154099699692,
+              "ttft_ms": 353.8940009966609,
+              "decode_ms": 158.4065000024566,
+              "total_ms": 512.3005009991175
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.5337090675626635,
+            "top1_match": 1.0,
+            "top5_overlap": 0.4
+          },
+          {
+            "case_id": "mh_6_aegis",
+            "question": "What single-tenant burst throughput limit applies to Gateway Aegis-Edge?",
+            "gold_answer": "2400 requests per second",
+            "answer_text": "The single-tenant burst throughput limit for Gateway Aegis-Edge is 2400 requests per second.",
+            "total_tokens": 1283,
+            "recomputed_tokens": 34,
+            "recompute_ratio_actual": 0.026500389711613406,
+            "timings": {
+              "embed_ms": 3.6319999999250285,
+              "search_ms": 0.030125000193947926,
+              "rerank_ms": 90.03979200133472,
+              "kv_load_ms": 3.956541000661673,
+              "select_ms": 0.0,
+              "prefill_ms": 257.1757920050004,
+              "ttft_ms": 354.83425000711577,
+              "decode_ms": 524.9699590021919,
+              "total_ms": 879.8042090093077
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.5,
+            "rouge_l": 0.5,
+            "token_agreement": 0.06060606060606061,
+            "kl_divergence": 0.6651922669176198,
+            "top1_match": 1.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_7_chronos",
+            "question": "What idle TTL does Scheduler Chronos-V2's eviction policy use for cold KV blocks?",
+            "gold_answer": "1800 seconds",
+            "answer_text": "1800 seconds",
+            "total_tokens": 1313,
+            "recomputed_tokens": 37,
+            "recompute_ratio_actual": 0.02817974105102818,
+            "timings": {
+              "embed_ms": 4.174082998360973,
+              "search_ms": 0.026292000256944448,
+              "rerank_ms": 99.3874580017291,
+              "kv_load_ms": 7.050583000818733,
+              "select_ms": 0.0,
+              "prefill_ms": 262.4669990000257,
+              "ttft_ms": 373.10541500119143,
+              "decode_ms": 119.70054099947447,
+              "total_ms": 492.8059560006659
+            },
+            "em": 1.0,
+            "contains": 1.0,
+            "f1": 1.0,
+            "rouge_l": 1.0,
+            "token_agreement": 0.0,
+            "kl_divergence": 5.990904255505544,
+            "top1_match": 0.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_8_watchtower",
+            "question": "What is the secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower?",
+            "gold_answer": "12 minutes",
+            "answer_text": "12 minutes",
+            "total_tokens": 1301,
+            "recomputed_tokens": 38,
+            "recompute_ratio_actual": 0.029208301306687164,
+            "timings": {
+              "embed_ms": 4.390166999655776,
+              "search_ms": 0.030499999411404133,
+              "rerank_ms": 109.90241699983017,
+              "kv_load_ms": 7.259457997861318,
+              "select_ms": 0.0,
+              "prefill_ms": 252.94850000136648,
+              "ttft_ms": 374.53104199812515,
+              "decode_ms": 70.1682089966198,
+              "total_ms": 444.69925099474494
+            },
+            "em": 1.0,
+            "contains": 1.0,
+            "f1": 1.0,
+            "rouge_l": 1.0,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.968943941435156,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          }
+        ],
+        "speedup_vs_full": 7.702053603422312
+      },
+      "epic": {
+        "mean_timings": {
+          "embed_ms": 4.0502814995306835,
+          "search_ms": 0.09385412477058708,
+          "rerank_ms": 97.5263491250189,
+          "kv_load_ms": 5.394578249706683,
+          "select_ms": 0.03170850050082663,
+          "prefill_ms": 662.5946721264881,
+          "ttft_ms": 769.6914436260158,
+          "decode_ms": 441.81619800065164,
+          "total_ms": 1211.5076416266675
+        },
+        "mean_ttft_ms": 769.6914436260158,
+        "mean_prefill_stage_ms": 668.0209588766957,
+        "mean_recompute_ratio": 0.14628118491300196,
+        "em": 0.125,
+        "contains": 1.0,
+        "f1": 0.35463746779536254,
+        "rouge_l": 0.35463746779536254,
+        "token_agreement": 0.4378693998171369,
+        "kl_divergence": 0.4109250097075764,
+        "top1_match": 0.75,
+        "top5_overlap": 0.75,
+        "cases": [
+          {
+            "case_id": "mh_1_kestrel",
+            "question": "What emergency failover port must Project Kestrel bind its drain socket to?",
+            "gold_answer": "9472",
+            "answer_text": "Project Kestrel must bind its drain socket to emergency failover port 9472.",
+            "total_tokens": 1392,
+            "recomputed_tokens": 201,
+            "recompute_ratio_actual": 0.14439655172413793,
+            "timings": {
+              "embed_ms": 3.732791999937035,
+              "search_ms": 0.4912920012429822,
+              "rerank_ms": 102.65491699828999,
+              "kv_load_ms": 6.028208001225721,
+              "select_ms": 0.036167002690490335,
+              "prefill_ms": 715.1965000011842,
+              "ttft_ms": 828.1398760045704,
+              "decode_ms": 389.41512500241515,
+              "total_ms": 1217.5550010069855
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.15384615384615385,
+            "rouge_l": 0.15384615384615385,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.04109895951943147,
+            "top1_match": 1.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_2_zephyr",
+            "question": "What compaction memory cap per host applies to Service Zephyr-DB's storage engine?",
+            "gold_answer": "64 GB",
+            "answer_text": "Service Zephyr-DB's storage engine does not have a specified compaction memory cap per host in the provided context. The context describes a compaction memory cap of 64 GB per host for Storage Engine AmberKV in AmberKV, but it does not specify a compaction memory cap for Zephyr-",
+            "total_tokens": 1327,
+            "recomputed_tokens": 196,
+            "recompute_ratio_actual": 0.14770158251695553,
+            "timings": {
+              "embed_ms": 3.8440419994003605,
+              "search_ms": 0.02870800017262809,
+              "rerank_ms": 95.3380829996604,
+              "kv_load_ms": 5.102625000290573,
+              "select_ms": 0.04158299998380244,
+              "prefill_ms": 626.8220000019937,
+              "ttft_ms": 731.1770410015015,
+              "decode_ms": 1252.431125001749,
+              "total_ms": 1983.6081660032505
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.0909090909090909,
+            "rouge_l": 0.0909090909090909,
+            "token_agreement": 0.140625,
+            "kl_divergence": 0.032145724693754305,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_3_inc719",
+            "question": "What quorum authorization code is needed to restore state for Incident INC-719?",
+            "gold_answer": "881420",
+            "answer_text": "Quorum authorization code 881420.",
+            "total_tokens": 1376,
+            "recomputed_tokens": 200,
+            "recompute_ratio_actual": 0.14534883720930233,
+            "timings": {
+              "embed_ms": 3.895916997862514,
+              "search_ms": 0.04533299943432212,
+              "rerank_ms": 89.28958400065312,
+              "kv_load_ms": 5.38599999708822,
+              "select_ms": 0.024583998310845345,
+              "prefill_ms": 972.880167002586,
+              "ttft_ms": 1071.521584995935,
+              "decode_ms": 276.16116699937265,
+              "total_ms": 1347.6827519953076
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.6243657630473771,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_4_triton",
+            "question": "What quantization group size does the Triton-Lite inference pool use?",
+            "gold_answer": "128",
+            "answer_text": "The Triton-Lite inference pool uses a quantization group size of 128 elements.",
+            "total_tokens": 1331,
+            "recomputed_tokens": 193,
+            "recompute_ratio_actual": 0.1450037565740045,
+            "timings": {
+              "embed_ms": 4.828417000680929,
+              "search_ms": 0.03354099681018852,
+              "rerank_ms": 102.11029199854238,
+              "kv_load_ms": 6.436291998397792,
+              "select_ms": 0.031125000532483682,
+              "prefill_ms": 710.3990830000839,
+              "ttft_ms": 823.8387499950477,
+              "decode_ms": 348.2804170016607,
+              "total_ms": 1172.1191669967084
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.18181818181818182,
+            "rouge_l": 0.18181818181818182,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.5759206934026493,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_5_meridian",
+            "question": "What is the maximum prefetch batch size for Pipeline Meridian's queue broker?",
+            "gold_answer": "512",
+            "answer_text": "512 messages per worker",
+            "total_tokens": 1295,
+            "recomputed_tokens": 189,
+            "recompute_ratio_actual": 0.14594594594594595,
+            "timings": {
+              "embed_ms": 3.904834000422852,
+              "search_ms": 0.06504200064227916,
+              "rerank_ms": 91.4882500001113,
+              "kv_load_ms": 4.263291997631313,
+              "select_ms": 0.0301670006592758,
+              "prefill_ms": 465.02437500384985,
+              "ttft_ms": 564.7759600033169,
+              "decode_ms": 105.9651670002495,
+              "total_ms": 670.7411270035664
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 0.75,
+            "kl_divergence": 0.0070448628937868525,
+            "top1_match": 1.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_6_aegis",
+            "question": "What single-tenant burst throughput limit applies to Gateway Aegis-Edge?",
+            "gold_answer": "2400 requests per second",
+            "answer_text": "The single-tenant burst throughput limit for Gateway Aegis-Edge is 2400 requests per second before returning HTTP 429.",
+            "total_tokens": 1283,
+            "recomputed_tokens": 187,
+            "recompute_ratio_actual": 0.14575214341387374,
+            "timings": {
+              "embed_ms": 3.6319999999250285,
+              "search_ms": 0.030125000193947926,
+              "rerank_ms": 90.03979200133472,
+              "kv_load_ms": 5.7625420013209805,
+              "select_ms": 0.028750000637955964,
+              "prefill_ms": 490.1619589982147,
+              "ttft_ms": 589.6551680016273,
+              "decode_ms": 541.5094169984513,
+              "total_ms": 1131.1645850000787
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 0.06060606060606061,
+            "kl_divergence": 0.27189907844182815,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_7_chronos",
+            "question": "What idle TTL does Scheduler Chronos-V2's eviction policy use for cold KV blocks?",
+            "gold_answer": "1800 seconds",
+            "answer_text": "1800 seconds",
+            "total_tokens": 1313,
+            "recomputed_tokens": 194,
+            "recompute_ratio_actual": 0.14775323686214775,
+            "timings": {
+              "embed_ms": 4.174082998360973,
+              "search_ms": 0.026292000256944448,
+              "rerank_ms": 99.3874580017291,
+              "kv_load_ms": 4.9261250023846515,
+              "select_ms": 0.03425000249990262,
+              "prefill_ms": 655.3844170048251,
+              "ttft_ms": 763.9326250100567,
+              "decode_ms": 97.36962500028312,
+              "total_ms": 861.3022500103398
+            },
+            "em": 1.0,
+            "contains": 1.0,
+            "f1": 1.0,
+            "rouge_l": 1.0,
+            "token_agreement": 0.0,
+            "kl_divergence": 1.6942240147772305,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_8_watchtower",
+            "question": "What is the secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower?",
+            "gold_answer": "12 minutes",
+            "answer_text": "The secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower through Alert Sink PagerRelay is 12 minutes.",
+            "total_tokens": 1301,
+            "recomputed_tokens": 193,
+            "recompute_ratio_actual": 0.14834742505764797,
+            "timings": {
+              "embed_ms": 4.390166999655776,
+              "search_ms": 0.030499999411404133,
+              "rerank_ms": 109.90241699983017,
+              "kv_load_ms": 5.251541999314213,
+              "select_ms": 0.02704199869185686,
+              "prefill_ms": 664.8888759991678,
+              "ttft_ms": 784.4905439960712,
+              "decode_ms": 523.3975410010316,
+              "total_ms": 1307.8880849971029
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.21052631578947367,
+            "rouge_l": 0.21052631578947367,
+            "token_agreement": 0.5517241379310345,
+            "kl_divergence": 0.04070098088455336,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          }
+        ],
+        "speedup_vs_full": 3.2717104330943414
+      },
+      "cache_blend": {
+        "mean_timings": {
+          "embed_ms": 4.0502814995306835,
+          "search_ms": 0.09385412477058708,
+          "rerank_ms": 97.5263491250189,
+          "kv_load_ms": 6.109479124916106,
+          "select_ms": 10.883463501158985,
+          "prefill_ms": 768.1682813731641,
+          "ttft_ms": 886.8317087485593,
+          "decode_ms": 337.3746613747244,
+          "total_ms": 1224.2063701232837
+        },
+        "mean_ttft_ms": 886.8317087485593,
+        "mean_prefill_stage_ms": 785.1612239992392,
+        "mean_recompute_ratio": 0.14628118491300196,
+        "em": 0.125,
+        "contains": 0.875,
+        "f1": 0.38661616161616164,
+        "rouge_l": 0.38661616161616164,
+        "token_agreement": 0.16666666666666666,
+        "kl_divergence": 0.7698526988754287,
+        "top1_match": 0.25,
+        "top5_overlap": 0.725,
+        "cases": [
+          {
+            "case_id": "mh_1_kestrel",
+            "question": "What emergency failover port must Project Kestrel bind its drain socket to?",
+            "gold_answer": "9472",
+            "answer_text": "Emergency failover port 9472.",
+            "total_tokens": 1392,
+            "recomputed_tokens": 201,
+            "recompute_ratio_actual": 0.14439655172413793,
+            "timings": {
+              "embed_ms": 3.732791999937035,
+              "search_ms": 0.4912920012429822,
+              "rerank_ms": 102.65491699828999,
+              "kv_load_ms": 5.914665998716373,
+              "select_ms": 42.56458400050178,
+              "prefill_ms": 792.3693339980673,
+              "ttft_ms": 947.7275849967555,
+              "decode_ms": 193.8841249975667,
+              "total_ms": 1141.6117099943222
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4,
+            "rouge_l": 0.4,
+            "token_agreement": 0.0,
+            "kl_divergence": 1.8900613581798333,
+            "top1_match": 0.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_2_zephyr",
+            "question": "What compaction memory cap per host applies to Service Zephyr-DB's storage engine?",
+            "gold_answer": "64 GB",
+            "answer_text": "64 GB per host",
+            "total_tokens": 1327,
+            "recomputed_tokens": 196,
+            "recompute_ratio_actual": 0.14770158251695553,
+            "timings": {
+              "embed_ms": 3.8440419994003605,
+              "search_ms": 0.02870800017262809,
+              "rerank_ms": 95.3380829996604,
+              "kv_load_ms": 5.351291998522356,
+              "select_ms": 2.810624999256106,
+              "prefill_ms": 758.0295000007027,
+              "ttft_ms": 865.4022499977145,
+              "decode_ms": 96.0116249989369,
+              "total_ms": 961.4138749966514
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.6666666666666666,
+            "rouge_l": 0.6666666666666666,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.33358421894002105,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_3_inc719",
+            "question": "What quorum authorization code is needed to restore state for Incident INC-719?",
+            "gold_answer": "881420",
+            "answer_text": "The quorum authorization code tied to Standby Vault VLT-308 is needed to restore state for Incident INC-719.",
+            "total_tokens": 1376,
+            "recomputed_tokens": 200,
+            "recompute_ratio_actual": 0.14534883720930233,
+            "timings": {
+              "embed_ms": 3.895916997862514,
+              "search_ms": 0.04533299943432212,
+              "rerank_ms": 89.28958400065312,
+              "kv_load_ms": 6.432999998651212,
+              "select_ms": 3.406750001886394,
+              "prefill_ms": 700.4448339976079,
+              "ttft_ms": 803.5154179960955,
+              "decode_ms": 538.9454579999438,
+              "total_ms": 1342.4608759960392
+            },
+            "em": 0.0,
+            "contains": 0.0,
+            "f1": 0.0,
+            "rouge_l": 0.0,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.6559340387320345,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_4_triton",
+            "question": "What quantization group size does the Triton-Lite inference pool use?",
+            "gold_answer": "128",
+            "answer_text": "The Triton-Lite inference pool uses a quantization group size of 128 elements.",
+            "total_tokens": 1331,
+            "recomputed_tokens": 193,
+            "recompute_ratio_actual": 0.1450037565740045,
+            "timings": {
+              "embed_ms": 4.828417000680929,
+              "search_ms": 0.03354099681018852,
+              "rerank_ms": 102.11029199854238,
+              "kv_load_ms": 5.36712499888381,
+              "select_ms": 3.0559590049961116,
+              "prefill_ms": 772.1589159991709,
+              "ttft_ms": 887.5542499990843,
+              "decode_ms": 402.0828339998843,
+              "total_ms": 1289.6370839989686
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.18181818181818182,
+            "rouge_l": 0.18181818181818182,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.8575943236476401,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_5_meridian",
+            "question": "What is the maximum prefetch batch size for Pipeline Meridian's queue broker?",
+            "gold_answer": "512",
+            "answer_text": "The maximum prefetch batch size for Pipeline Meridian's queue broker is 512 messages per worker.",
+            "total_tokens": 1295,
+            "recomputed_tokens": 189,
+            "recompute_ratio_actual": 0.14594594594594595,
+            "timings": {
+              "embed_ms": 3.904834000422852,
+              "search_ms": 0.06504200064227916,
+              "rerank_ms": 91.4882500001113,
+              "kv_load_ms": 7.025875002000248,
+              "select_ms": 3.2956239992927294,
+              "prefill_ms": 751.4907080003468,
+              "ttft_ms": 857.2703330028162,
+              "decode_ms": 418.3831660011492,
+              "total_ms": 1275.6534990039654
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.13333333333333333,
+            "rouge_l": 0.13333333333333333,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.5716773306435399,
+            "top1_match": 0.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_6_aegis",
+            "question": "What single-tenant burst throughput limit applies to Gateway Aegis-Edge?",
+            "gold_answer": "2400 requests per second",
+            "answer_text": "The single-tenant burst throughput limit for Gateway Aegis-Edge is capped at 2400 requests per second.",
+            "total_tokens": 1283,
+            "recomputed_tokens": 187,
+            "recompute_ratio_actual": 0.14575214341387374,
+            "timings": {
+              "embed_ms": 3.6319999999250285,
+              "search_ms": 0.030125000193947926,
+              "rerank_ms": 90.03979200133472,
+              "kv_load_ms": 6.364166998537257,
+              "select_ms": 24.6142920004786,
+              "prefill_ms": 751.1039999990317,
+              "ttft_ms": 875.7843759995012,
+              "decode_ms": 521.433750000142,
+              "total_ms": 1397.2181259996432
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.4444444444444445,
+            "rouge_l": 0.4444444444444445,
+            "token_agreement": 0.3333333333333333,
+            "kl_divergence": 0.05618370603018659,
+            "top1_match": 1.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_7_chronos",
+            "question": "What idle TTL does Scheduler Chronos-V2's eviction policy use for cold KV blocks?",
+            "gold_answer": "1800 seconds",
+            "answer_text": "1800 seconds",
+            "total_tokens": 1313,
+            "recomputed_tokens": 194,
+            "recompute_ratio_actual": 0.14775323686214775,
+            "timings": {
+              "embed_ms": 4.174082998360973,
+              "search_ms": 0.026292000256944448,
+              "rerank_ms": 99.3874580017291,
+              "kv_load_ms": 6.115291002060985,
+              "select_ms": 4.701875001046574,
+              "prefill_ms": 864.1890009930648,
+              "ttft_ms": 978.5939999965194,
+              "decode_ms": 106.72324999904959,
+              "total_ms": 1085.317249995569
+            },
+            "em": 1.0,
+            "contains": 1.0,
+            "f1": 1.0,
+            "rouge_l": 1.0,
+            "token_agreement": 0.0,
+            "kl_divergence": 1.784581602965241,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_8_watchtower",
+            "question": "What is the secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower?",
+            "gold_answer": "12 minutes",
+            "answer_text": "The secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower is 12 minutes.",
+            "total_tokens": 1301,
+            "recomputed_tokens": 193,
+            "recompute_ratio_actual": 0.14834742505764797,
+            "timings": {
+              "embed_ms": 4.390166999655776,
+              "search_ms": 0.030499999411404133,
+              "rerank_ms": 109.90241699983017,
+              "kv_load_ms": 6.304417001956608,
+              "select_ms": 2.617999001813587,
+              "prefill_ms": 755.5599579973205,
+              "ttft_ms": 878.805457999988,
+              "decode_ms": 421.5330830011226,
+              "total_ms": 1300.3385410011106
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.2666666666666667,
+            "rouge_l": 0.2666666666666667,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.009205011864933513,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          }
+        ],
+        "speedup_vs_full": 2.8395551281406206
+      },
+      "cache_clip": {
+        "mean_timings": {
+          "embed_ms": 4.0502814995306835,
+          "search_ms": 0.09385412477058708,
+          "rerank_ms": 97.5263491250189,
+          "kv_load_ms": 6.381739499829564,
+          "select_ms": 299.58476024921765,
+          "prefill_ms": 757.870786750118,
+          "ttft_ms": 1165.5077712484854,
+          "decode_ms": 640.8492240002488,
+          "total_ms": 1806.3569952487342
+        },
+        "mean_ttft_ms": 1165.5077712484854,
+        "mean_prefill_stage_ms": 1063.8372864991652,
+        "mean_recompute_ratio": 0.14628118491300196,
+        "em": 0.0,
+        "contains": 0.75,
+        "f1": 0.14927178085072823,
+        "rouge_l": 0.14927178085072823,
+        "token_agreement": 0.6036236926450742,
+        "kl_divergence": 0.9228713669975297,
+        "top1_match": 0.75,
+        "top5_overlap": 0.775,
+        "cases": [
+          {
+            "case_id": "mh_1_kestrel",
+            "question": "What emergency failover port must Project Kestrel bind its drain socket to?",
+            "gold_answer": "9472",
+            "answer_text": "Project Kestrel must bind its drain socket to emergency failover port 9472.",
+            "total_tokens": 1392,
+            "recomputed_tokens": 201,
+            "recompute_ratio_actual": 0.14439655172413793,
+            "timings": {
+              "embed_ms": 3.732791999937035,
+              "search_ms": 0.4912920012429822,
+              "rerank_ms": 102.65491699828999,
+              "kv_load_ms": 7.3442079992673825,
+              "select_ms": 299.08462499952293,
+              "prefill_ms": 701.925208002649,
+              "ttft_ms": 1115.2330420009093,
+              "decode_ms": 397.66229200176895,
+              "total_ms": 1512.8953340026783
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.15384615384615385,
+            "rouge_l": 0.15384615384615385,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.08440562640450089,
+            "top1_match": 1.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_2_zephyr",
+            "question": "What compaction memory cap per host applies to Service Zephyr-DB's storage engine?",
+            "gold_answer": "64 GB",
+            "answer_text": "Service Zephyr-DB's storage engine, AmberKV, restricts concurrent background SSTable compaction memory to a strict compaction cap of 64 GB per host.",
+            "total_tokens": 1327,
+            "recomputed_tokens": 196,
+            "recompute_ratio_actual": 0.14770158251695553,
+            "timings": {
+              "embed_ms": 3.8440419994003605,
+              "search_ms": 0.02870800017262809,
+              "rerank_ms": 95.3380829996604,
+              "kv_load_ms": 5.538792000152171,
+              "select_ms": 246.41775000054622,
+              "prefill_ms": 728.7245840016112,
+              "ttft_ms": 1079.891959001543,
+              "decode_ms": 698.0600000024424,
+              "total_ms": 1777.9519590039854
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.18181818181818182,
+            "rouge_l": 0.18181818181818182,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.6069097076385815,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_3_inc719",
+            "question": "What quorum authorization code is needed to restore state for Incident INC-719?",
+            "gold_answer": "881420",
+            "answer_text": "Quorum authorization code 881912.",
+            "total_tokens": 1376,
+            "recomputed_tokens": 200,
+            "recompute_ratio_actual": 0.14534883720930233,
+            "timings": {
+              "embed_ms": 3.895916997862514,
+              "search_ms": 0.04533299943432212,
+              "rerank_ms": 89.28958400065312,
+              "kv_load_ms": 7.305791998078348,
+              "select_ms": 319.9480420007603,
+              "prefill_ms": 796.168166998541,
+              "ttft_ms": 1216.6528349953296,
+              "decode_ms": 247.03829100326402,
+              "total_ms": 1463.6911259985936
+            },
+            "em": 0.0,
+            "contains": 0.0,
+            "f1": 0.0,
+            "rouge_l": 0.0,
+            "token_agreement": 0.7692307692307693,
+            "kl_divergence": 1.2941254539932736,
+            "top1_match": 1.0,
+            "top5_overlap": 1.0
+          },
+          {
+            "case_id": "mh_4_triton",
+            "question": "What quantization group size does the Triton-Lite inference pool use?",
+            "gold_answer": "128",
+            "answer_text": "The Triton-Lite inference pool uses a quantization group size of 128 elements.",
+            "total_tokens": 1331,
+            "recomputed_tokens": 193,
+            "recompute_ratio_actual": 0.1450037565740045,
+            "timings": {
+              "embed_ms": 4.828417000680929,
+              "search_ms": 0.03354099681018852,
+              "rerank_ms": 102.11029199854238,
+              "kv_load_ms": 5.697333999705734,
+              "select_ms": 246.92183299703174,
+              "prefill_ms": 706.1944999986736,
+              "ttft_ms": 1065.7859169914445,
+              "decode_ms": 375.77562499791384,
+              "total_ms": 1441.5615419893584
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.18181818181818182,
+            "rouge_l": 0.18181818181818182,
+            "token_agreement": 0.0,
+            "kl_divergence": 0.43881328852941426,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_5_meridian",
+            "question": "What is the maximum prefetch batch size for Pipeline Meridian's queue broker?",
+            "gold_answer": "512",
+            "answer_text": "Pipeline Meridian's queue broker does not specify a maximum prefetch batch size. However, it operates under the Q4-MXFP specification which caps single-tenant burst throughput at 2400 requests per second.",
+            "total_tokens": 1295,
+            "recomputed_tokens": 189,
+            "recompute_ratio_actual": 0.14594594594594595,
+            "timings": {
+              "embed_ms": 3.904834000422852,
+              "search_ms": 0.06504200064227916,
+              "rerank_ms": 91.4882500001113,
+              "kv_load_ms": 7.114375002856832,
+              "select_ms": 217.90970800066134,
+              "prefill_ms": 595.3731260015047,
+              "ttft_ms": 915.8553350061993,
+              "decode_ms": 922.7032080016215,
+              "total_ms": 1838.5585430078208
+            },
+            "em": 0.0,
+            "contains": 0.0,
+            "f1": 0.0,
+            "rouge_l": 0.0,
+            "token_agreement": 0.0,
+            "kl_divergence": 3.516323925338389,
+            "top1_match": 0.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_6_aegis",
+            "question": "What single-tenant burst throughput limit applies to Gateway Aegis-Edge?",
+            "gold_answer": "2400 requests per second",
+            "answer_text": "The Cobalt-TB rate limiter module caps single-tenant burst throughput at 2400 requests per second before returning HTTP 429.",
+            "total_tokens": 1283,
+            "recomputed_tokens": 187,
+            "recompute_ratio_actual": 0.14575214341387374,
+            "timings": {
+              "embed_ms": 3.6319999999250285,
+              "search_ms": 0.030125000193947926,
+              "rerank_ms": 90.03979200133472,
+              "kv_load_ms": 7.1380829976988025,
+              "select_ms": 366.77579099705326,
+              "prefill_ms": 812.4054169966257,
+              "ttft_ms": 1280.0212079928315,
+              "decode_ms": 662.6371669990476,
+              "total_ms": 1942.658374991879
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.38095238095238093,
+            "rouge_l": 0.38095238095238093,
+            "token_agreement": 1.0,
+            "kl_divergence": 0.11784233778814768,
+            "top1_match": 1.0,
+            "top5_overlap": 0.6
+          },
+          {
+            "case_id": "mh_7_chronos",
+            "question": "What idle TTL does Scheduler Chronos-V2's eviction policy use for cold KV blocks?",
+            "gold_answer": "1800 seconds",
+            "answer_text": "Scheduler Chronos-V2's eviction policy does not specify an idle TTL for cold KV blocks. The context provided for Eviction Policy ARC-9 specifies an idle TTL of 1800 seconds for cold KV blocks, but this is not mentioned for Chronos-V2.",
+            "total_tokens": 1313,
+            "recomputed_tokens": 194,
+            "recompute_ratio_actual": 0.14775323686214775,
+            "timings": {
+              "embed_ms": 4.174082998360973,
+              "search_ms": 0.026292000256944448,
+              "rerank_ms": 99.3874580017291,
+              "kv_load_ms": 5.91766599973198,
+              "select_ms": 298.8751249977213,
+              "prefill_ms": 819.0900010013138,
+              "ttft_ms": 1227.470624999114,
+              "decode_ms": 1198.4723339992343,
+              "total_ms": 2425.9429589983483
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.10526315789473684,
+            "rouge_l": 0.10526315789473684,
+            "token_agreement": 0.40350877192982454,
+            "kl_divergence": 0.8671781090967632,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          },
+          {
+            "case_id": "mh_8_watchtower",
+            "question": "What is the secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower?",
+            "gold_answer": "12 minutes",
+            "answer_text": "The secondary escalation SLA for Sev-1 alerts routed by Monitor Watchtower is 12 minutes, as enforced by Alert Sink PagerRelay.",
+            "total_tokens": 1301,
+            "recomputed_tokens": 193,
+            "recompute_ratio_actual": 0.14834742505764797,
+            "timings": {
+              "embed_ms": 4.390166999655776,
+              "search_ms": 0.030499999411404133,
+              "rerank_ms": 109.90241699983017,
+              "kv_load_ms": 4.997666001145262,
+              "select_ms": 400.7452080004441,
+              "prefill_ms": 903.0852910000249,
+              "ttft_ms": 1423.1512490005116,
+              "decode_ms": 624.4448749966978,
+              "total_ms": 2047.5961239972094
+            },
+            "em": 0.0,
+            "contains": 1.0,
+            "f1": 0.1904761904761905,
+            "rouge_l": 0.1904761904761905,
+            "token_agreement": 0.65625,
+            "kl_divergence": 0.4573724871911673,
+            "top1_match": 1.0,
+            "top5_overlap": 0.8
+          }
+        ],
+        "speedup_vs_full": 2.1606098118738335
+      }
+    },
+    "storage_tier_comparison": {
+      "ram_hit_kv_load_ms": 10.275374999764608,
+      "disk_hit_kv_load_ms": 10.989624999638181
+    }
+  },
+  "prefix_thrash": {
+    "cases": [
+      {
+        "case_id": "pt_0_cold",
+        "label": "Cold baseline [0,1,2,3,4,5]",
+        "total_tokens": 1389,
+        "strategies": {
+          "full_prefill": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3315.9583329979796,
+            "recomputed_tokens": 1389,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "prefix_cache": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3586.6672919983102,
+            "recomputed_tokens": 1389,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "naive_splice": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 1.0,
+            "ttft_ms": 175.8397090015933,
+            "recomputed_tokens": 35,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "epic": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746223564954683,
+            "ttft_ms": 796.8695419986034,
+            "recomputed_tokens": 201,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "cache_blend": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746223564954683,
+            "ttft_ms": 818.1885430021794,
+            "recomputed_tokens": 201,
+            "contains": 1.0,
+            "f1": 0.15384615384615385
+          },
+          "cache_clip": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746223564954683,
+            "ttft_ms": 1275.9196660044836,
+            "recomputed_tokens": 201,
+            "contains": 1.0,
+            "f1": 0.15384615384615385
+          }
+        }
+      },
+      {
+        "case_id": "pt_1_prefix5",
+        "label": "5/6 prefix match [0,1,2,3,4,6]",
+        "total_tokens": 1384,
+        "strategies": {
+          "full_prefill": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3452.5078750011744,
+            "recomputed_tokens": 1384,
+            "contains": 1.0,
+            "f1": 0.14285714285714288
+          },
+          "prefix_cache": {
+            "matched_tokens": 1120,
+            "prefix_hit_ratio": 0.8092485549132948,
+            "chunk_reuse_ratio": 0.8282674772036475,
+            "ttft_ms": 684.2254169969237,
+            "recomputed_tokens": 264,
+            "contains": 1.0,
+            "f1": 0.14285714285714288
+          },
+          "naive_splice": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 1.0,
+            "ttft_ms": 202.1464579993335,
+            "recomputed_tokens": 38,
+            "contains": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "epic": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746200607902735,
+            "ttft_ms": 660.9090419988206,
+            "recomputed_tokens": 203,
+            "contains": 1.0,
+            "f1": 0.19999999999999998
+          },
+          "cache_blend": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746200607902735,
+            "ttft_ms": 799.2794590063568,
+            "recomputed_tokens": 203,
+            "contains": 1.0,
+            "f1": 0.10526315789473684
+          },
+          "cache_clip": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746200607902735,
+            "ttft_ms": 920.8961669974087,
+            "recomputed_tokens": 203,
+            "contains": 1.0,
+            "f1": 0.12903225806451613
+          }
+        }
+      },
+      {
+        "case_id": "pt_2_reversed",
+        "label": "Reversed order [5,4,3,2,1,0]",
+        "total_tokens": 1389,
+        "strategies": {
+          "full_prefill": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3609.903792003024,
+            "recomputed_tokens": 1389,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "prefix_cache": {
+            "matched_tokens": 32,
+            "prefix_hit_ratio": 0.023038156947444204,
+            "chunk_reuse_ratio": 0.0015105740181268882,
+            "ttft_ms": 3614.567626002099,
+            "recomputed_tokens": 1357,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "naive_splice": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 1.0,
+            "ttft_ms": 238.42358399997465,
+            "recomputed_tokens": 35,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "epic": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8753776435045317,
+            "ttft_ms": 677.9205429957074,
+            "recomputed_tokens": 200,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "cache_blend": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8753776435045317,
+            "ttft_ms": 1131.9783330072823,
+            "recomputed_tokens": 200,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "cache_clip": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8753776435045317,
+            "ttft_ms": 1101.95454100176,
+            "recomputed_tokens": 200,
+            "contains": 1.0,
+            "f1": 0.4
+          }
+        }
+      },
+      {
+        "case_id": "pt_3_rotated",
+        "label": "Front-rotated [1,2,3,4,5,0]",
+        "total_tokens": 1392,
+        "strategies": {
+          "full_prefill": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3231.384626000363,
+            "recomputed_tokens": 1392,
+            "contains": 1.0,
+            "f1": 0.14285714285714288
+          },
+          "prefix_cache": {
+            "matched_tokens": 32,
+            "prefix_hit_ratio": 0.022988505747126436,
+            "chunk_reuse_ratio": 0.0015105740181268882,
+            "ttft_ms": 3082.3066260018095,
+            "recomputed_tokens": 1360,
+            "contains": 1.0,
+            "f1": 0.14285714285714288
+          },
+          "naive_splice": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 1.0,
+            "ttft_ms": 278.0778329979512,
+            "recomputed_tokens": 38,
+            "contains": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "epic": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8761329305135952,
+            "ttft_ms": 672.7565410001262,
+            "recomputed_tokens": 202,
+            "contains": 1.0,
+            "f1": 0.19999999999999998
+          },
+          "cache_blend": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8761329305135952,
+            "ttft_ms": 711.4497900001879,
+            "recomputed_tokens": 202,
+            "contains": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "cache_clip": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8761329305135952,
+            "ttft_ms": 925.5917080008658,
+            "recomputed_tokens": 202,
+            "contains": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      {
+        "case_id": "pt_4_shuffled",
+        "label": "Shuffled [3,0,5,2,4,1]",
+        "total_tokens": 1389,
+        "strategies": {
+          "full_prefill": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3466.569000000163,
+            "recomputed_tokens": 1389,
+            "contains": 1.0,
+            "f1": 0.15384615384615385
+          },
+          "prefix_cache": {
+            "matched_tokens": 32,
+            "prefix_hit_ratio": 0.023038156947444204,
+            "chunk_reuse_ratio": 0.0015105740181268882,
+            "ttft_ms": 3468.1604169963975,
+            "recomputed_tokens": 1357,
+            "contains": 1.0,
+            "f1": 0.15384615384615385
+          },
+          "naive_splice": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 1.0,
+            "ttft_ms": 292.54933299671393,
+            "recomputed_tokens": 35,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "epic": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746223564954683,
+            "ttft_ms": 713.8802930021484,
+            "recomputed_tokens": 201,
+            "contains": 1.0,
+            "f1": 0.4
+          },
+          "cache_blend": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746223564954683,
+            "ttft_ms": 659.4501669933379,
+            "recomputed_tokens": 201,
+            "contains": 1.0,
+            "f1": 0.15384615384615385
+          },
+          "cache_clip": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8746223564954683,
+            "ttft_ms": 934.3729989959684,
+            "recomputed_tokens": 201,
+            "contains": 1.0,
+            "f1": 0.15384615384615385
+          }
+        }
+      },
+      {
+        "case_id": "pt_5_front_insert",
+        "label": "1-chunk front-insert [7,0,1,2,3,4]",
+        "total_tokens": 1383,
+        "strategies": {
+          "full_prefill": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.0,
+            "ttft_ms": 3521.288249998179,
+            "recomputed_tokens": 1383,
+            "contains": 1.0,
+            "f1": 0.19999999999999998
+          },
+          "prefix_cache": {
+            "matched_tokens": 32,
+            "prefix_hit_ratio": 0.023138105567606652,
+            "chunk_reuse_ratio": 0.001520912547528517,
+            "ttft_ms": 3280.2778750010475,
+            "recomputed_tokens": 1351,
+            "contains": 1.0,
+            "f1": 0.19999999999999998
+          },
+          "naive_splice": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 1.0,
+            "ttft_ms": 281.7150419978134,
+            "recomputed_tokens": 38,
+            "contains": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "epic": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8745247148288974,
+            "ttft_ms": 696.9680000001972,
+            "recomputed_tokens": 203,
+            "contains": 1.0,
+            "f1": 0.19999999999999998
+          },
+          "cache_blend": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8745247148288974,
+            "ttft_ms": 690.6377930026792,
+            "recomputed_tokens": 203,
+            "contains": 0.0,
+            "f1": 0.0
+          },
+          "cache_clip": {
+            "matched_tokens": 0,
+            "prefix_hit_ratio": 0.0,
+            "chunk_reuse_ratio": 0.8745247148288974,
+            "ttft_ms": 896.5109579985437,
+            "recomputed_tokens": 203,
+            "contains": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    ],
+    "summary": {
+      "prefix_cache_reordered_mean_hit_ratio": 0.023050731302405373,
+      "prefix_cache_cold_vs_matched_ratio": 0.8092485549132948
+    }
+  },
+  "scaling": {
+    "lengths": [
+      2048,
+      4096,
+      8192
+    ],
+    "actual_tokens": [
+      1408,
+      3260,
+      7430
+    ],
+    "kv_memory_mb": [
+      77.0,
+      178.28125,
+      406.328125
+    ],
+    "series": {
+      "full_prefill": [
+        {
+          "target_length": 2048,
+          "actual_tokens": 1408,
+          "kv_memory_mb": 77.0,
+          "kv_load_ms": 0.0,
+          "select_ms": 0.0,
+          "prefill_ms": 3016.2214590018266,
+          "ttft_ms": 3016.2214590018266,
+          "decode_ms": 220.50045800278895,
+          "recomputed_tokens": 1408,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 1.0
+        },
+        {
+          "target_length": 4096,
+          "actual_tokens": 3260,
+          "kv_memory_mb": 178.28125,
+          "kv_load_ms": 0.0,
+          "select_ms": 0.0,
+          "prefill_ms": 7011.165374999109,
+          "ttft_ms": 7011.165374999109,
+          "decode_ms": 234.93691699695773,
+          "recomputed_tokens": 3260,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 1.0
+        },
+        {
+          "target_length": 8192,
+          "actual_tokens": 7430,
+          "kv_memory_mb": 406.328125,
+          "kv_load_ms": 0.0,
+          "select_ms": 0.0,
+          "prefill_ms": 16679.937875000178,
+          "ttft_ms": 16679.937875000178,
+          "decode_ms": 238.0514590004168,
+          "recomputed_tokens": 7430,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 1.0
+        }
+      ],
+      "prefix_cache": [
+        {
+          "target_length": 2048,
+          "actual_tokens": 1408,
+          "kv_memory_mb": 77.0,
+          "kv_load_ms": 0.028250000468688086,
+          "select_ms": 0.0,
+          "prefill_ms": 3130.1134589994035,
+          "ttft_ms": 3130.141708999872,
+          "decode_ms": 228.99162499743397,
+          "recomputed_tokens": 1408,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 0.963605401739321
+        },
+        {
+          "target_length": 4096,
+          "actual_tokens": 3260,
+          "kv_memory_mb": 178.28125,
+          "kv_load_ms": 0.025291999918408692,
+          "select_ms": 0.0,
+          "prefill_ms": 7211.652750997018,
+          "ttft_ms": 7211.678042996937,
+          "decode_ms": 220.41533300216543,
+          "recomputed_tokens": 3260,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 0.9721961148567163
+        },
+        {
+          "target_length": 8192,
+          "actual_tokens": 7430,
+          "kv_memory_mb": 406.328125,
+          "kv_load_ms": 0.026290999812772498,
+          "select_ms": 0.0,
+          "prefill_ms": 16514.165250999213,
+          "ttft_ms": 16514.191541999026,
+          "decode_ms": 256.7355419996602,
+          "recomputed_tokens": 7430,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 1.0100365998892302
+        }
+      ],
+      "naive_splice": [
+        {
+          "target_length": 2048,
+          "actual_tokens": 1408,
+          "kv_memory_mb": 77.0,
+          "kv_load_ms": 4.599166997650173,
+          "select_ms": 0.0,
+          "prefill_ms": 164.47395800059894,
+          "ttft_ms": 169.0731249982491,
+          "decode_ms": 207.87087500139023,
+          "recomputed_tokens": 33,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 17.839745134142767
+        },
+        {
+          "target_length": 4096,
+          "actual_tokens": 3260,
+          "kv_memory_mb": 178.28125,
+          "kv_load_ms": 9.383000000525499,
+          "select_ms": 0.0,
+          "prefill_ms": 166.83604100035154,
+          "ttft_ms": 176.21904100087704,
+          "decode_ms": 198.7037920007424,
+          "recomputed_tokens": 33,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 39.78665038226042
+        },
+        {
+          "target_length": 8192,
+          "actual_tokens": 7430,
+          "kv_memory_mb": 406.328125,
+          "kv_load_ms": 17.3872500017751,
+          "select_ms": 0.0,
+          "prefill_ms": 203.31841600273037,
+          "ttft_ms": 220.70566600450547,
+          "decode_ms": 1335.016375000123,
+          "recomputed_tokens": 33,
+          "contains": 0.0,
+          "f1": 0.0,
+          "answer_text": "[8193.00] Archive Section 8193: Distributed storage clusters maintain replicated log segments across independent fault domains. Each rack controller reports fan speed, voltage rails, NVMe wear leveling counters, and TCP retransmission rates every thirty seconds. Automated schedulers balance read replicas across zones to",
+          "speedup_vs_full": 75.57548556392601
+        }
+      ],
+      "epic": [
+        {
+          "target_length": 2048,
+          "actual_tokens": 1408,
+          "kv_memory_mb": 77.0,
+          "kv_load_ms": 3.4635420015547425,
+          "select_ms": 0.025208999431924894,
+          "prefill_ms": 494.42925000039395,
+          "ttft_ms": 497.9180010013806,
+          "decode_ms": 221.9497500009311,
+          "recomputed_tokens": 165,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 6.057667031390301
+        },
+        {
+          "target_length": 4096,
+          "actual_tokens": 3260,
+          "kv_memory_mb": 178.28125,
+          "kv_load_ms": 7.530375001806533,
+          "select_ms": 0.04308400093577802,
+          "prefill_ms": 1074.3898329965305,
+          "ttft_ms": 1081.9632919992728,
+          "decode_ms": 203.74645900301402,
+          "recomputed_tokens": 408,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 6.480039967015648
+        },
+        {
+          "target_length": 8192,
+          "actual_tokens": 7430,
+          "kv_memory_mb": 406.328125,
+          "kv_load_ms": 22.53950000158511,
+          "select_ms": 0.07191599797806703,
+          "prefill_ms": 3309.9909589982417,
+          "ttft_ms": 3332.602374997805,
+          "decode_ms": 233.26558300323086,
+          "recomputed_tokens": 1034,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 5.005078913745647
+        }
+      ],
+      "cache_blend": [
+        {
+          "target_length": 2048,
+          "actual_tokens": 1408,
+          "kv_memory_mb": 77.0,
+          "kv_load_ms": 3.590915999666322,
+          "select_ms": 2.6900000011664815,
+          "prefill_ms": 644.8858739968273,
+          "ttft_ms": 651.1667899976601,
+          "decode_ms": 214.70195799702196,
+          "recomputed_tokens": 165,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 4.632025934573022
+        },
+        {
+          "target_length": 4096,
+          "actual_tokens": 3260,
+          "kv_memory_mb": 178.28125,
+          "kv_load_ms": 11.264791002759011,
+          "select_ms": 84.14062399606337,
+          "prefill_ms": 1256.357416001265,
+          "ttft_ms": 1351.7628310000873,
+          "decode_ms": 208.40850000240607,
+          "recomputed_tokens": 408,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 5.186683058752232
+        },
+        {
+          "target_length": 8192,
+          "actual_tokens": 7430,
+          "kv_memory_mb": 406.328125,
+          "kv_load_ms": 21.868750001885928,
+          "select_ms": 17.58575000349083,
+          "prefill_ms": 3139.914082006726,
+          "ttft_ms": 3179.3685820121027,
+          "decode_ms": 239.37395800021477,
+          "recomputed_tokens": 1034,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 5.246305184422522
+        }
+      ],
+      "cache_clip": [
+        {
+          "target_length": 2048,
+          "actual_tokens": 1408,
+          "kv_memory_mb": 77.0,
+          "kv_load_ms": 4.162541001278441,
+          "select_ms": 226.04320899699815,
+          "prefill_ms": 543.0257490006625,
+          "ttft_ms": 773.2314989989391,
+          "decode_ms": 210.60187499824679,
+          "recomputed_tokens": 165,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 3.900800035832432
+        },
+        {
+          "target_length": 4096,
+          "actual_tokens": 3260,
+          "kv_memory_mb": 178.28125,
+          "kv_load_ms": 10.629916996549582,
+          "select_ms": 470.474165998894,
+          "prefill_ms": 1028.022291000525,
+          "ttft_ms": 1509.1263739959686,
+          "decode_ms": 364.65537500043865,
+          "recomputed_tokens": 408,
+          "contains": 1.0,
+          "f1": 0.19999999999999998,
+          "answer_text": "Emergency override token 492817 is required by Project AURORA-7.",
+          "speedup_vs_full": 4.645843778102203
+        },
+        {
+          "target_length": 8192,
+          "actual_tokens": 7430,
+          "kv_memory_mb": 406.328125,
+          "kv_load_ms": 21.366832999774488,
+          "select_ms": 1183.3689999984927,
+          "prefill_ms": 2626.967082000192,
+          "ttft_ms": 3831.702914998459,
+          "decode_ms": 240.67195799943875,
+          "recomputed_tokens": 1034,
+          "contains": 1.0,
+          "f1": 0.4,
+          "answer_text": "Emergency override token 492817.",
+          "speedup_vs_full": 4.3531396470508685
+        }
+      ]
+    }
+  },
+  "layer_drift": {
+    "num_layers": 28,
+    "recompute_ratio": 0.15,
+    "methods": {
+      "naive_splice_no_prefix": {
+        "layers": [
+          {
+            "layer_idx": 0,
+            "k_l2": 0.01898357830941677,
+            "v_l2": 0.004241611808538437,
+            "k_rel_l2": 9.325575547336484e-07,
+            "v_rel_l2": 2.064182990579866e-05,
+            "k_cosine": 0.9999999403953552,
+            "v_cosine": 0.9999999403953552
+          },
+          {
+            "layer_idx": 1,
+            "k_l2": 146.1826629638672,
+            "v_l2": 22.62273597717285,
+            "k_rel_l2": 0.027111319825053215,
+            "v_rel_l2": 0.17251268029212952,
+            "k_cosine": 0.9996351599693298,
+            "v_cosine": 0.9829419851303101
+          },
+          {
+            "layer_idx": 2,
+            "k_l2": 234.13037109375,
+            "v_l2": 43.980220794677734,
+            "k_rel_l2": 0.10136482119560242,
+            "v_rel_l2": 0.19664008915424347,
+            "k_cosine": 0.994907021522522,
+            "v_cosine": 0.9754912853240967
+          },
+          {
+            "layer_idx": 3,
+            "k_l2": 258.8792724609375,
+            "v_l2": 79.54154205322266,
+            "k_rel_l2": 0.06262119114398956,
+            "v_rel_l2": 0.3055025339126587,
+            "k_cosine": 0.9980416893959045,
+            "v_cosine": 0.9486414194107056
+          },
+          {
+            "layer_idx": 4,
+            "k_l2": 360.0502014160156,
+            "v_l2": 165.93214416503906,
+            "k_rel_l2": 0.2703394293785095,
+            "v_rel_l2": 0.4644743800163269,
+            "k_cosine": 0.9618099331855774,
+            "v_cosine": 0.8870733976364136
+          },
+          {
+            "layer_idx": 5,
+            "k_l2": 448.85772705078125,
+            "v_l2": 263.69378662109375,
+            "k_rel_l2": 0.32697486877441406,
+            "v_rel_l2": 0.6025899648666382,
+            "k_cosine": 0.9473507404327393,
+            "v_cosine": 0.8085724115371704
+          },
+          {
+            "layer_idx": 6,
+            "k_l2": 493.37322998046875,
+            "v_l2": 267.56219482421875,
+            "k_rel_l2": 0.3333854377269745,
+            "v_rel_l2": 0.6874198913574219,
+            "k_cosine": 0.943045437335968,
+            "v_cosine": 0.7466473579406738
+          },
+          {
+            "layer_idx": 7,
+            "k_l2": 595.6400756835938,
+            "v_l2": 302.5238952636719,
+            "k_rel_l2": 0.37819886207580566,
+            "v_rel_l2": 0.6826560497283936,
+            "k_cosine": 0.9309231638908386,
+            "v_cosine": 0.757400631904602
+          },
+          {
+            "layer_idx": 8,
+            "k_l2": 613.46044921875,
+            "v_l2": 374.80987548828125,
+            "k_rel_l2": 0.42785289883613586,
+            "v_rel_l2": 0.7516807913780212,
+            "k_cosine": 0.9014743566513062,
+            "v_cosine": 0.6989246010780334
+          },
+          {
+            "layer_idx": 9,
+            "k_l2": 737.6460571289062,
+            "v_l2": 473.3865966796875,
+            "k_rel_l2": 0.5022072196006775,
+            "v_rel_l2": 0.8960634469985962,
+            "k_cosine": 0.8662613034248352,
+            "v_cosine": 0.5658980011940002
+          },
+          {
+            "layer_idx": 10,
+            "k_l2": 667.5172119140625,
+            "v_l2": 356.76434326171875,
+            "k_rel_l2": 0.45890963077545166,
+            "v_rel_l2": 0.8238784074783325,
+            "k_cosine": 0.8877319693565369,
+            "v_cosine": 0.6470844745635986
+          },
+          {
+            "layer_idx": 11,
+            "k_l2": 789.8787231445312,
+            "v_l2": 401.2322082519531,
+            "k_rel_l2": 0.5356875658035278,
+            "v_rel_l2": 0.7972299456596375,
+            "k_cosine": 0.8412193655967712,
+            "v_cosine": 0.6597011089324951
+          },
+          {
+            "layer_idx": 12,
+            "k_l2": 809.1683959960938,
+            "v_l2": 486.40216064453125,
+            "k_rel_l2": 0.5496068000793457,
+            "v_rel_l2": 0.8865216970443726,
+            "k_cosine": 0.8374296426773071,
+            "v_cosine": 0.5763623714447021
+          },
+          {
+            "layer_idx": 13,
+            "k_l2": 840.782470703125,
+            "v_l2": 482.1925048828125,
+            "k_rel_l2": 0.3543117940425873,
+            "v_rel_l2": 0.8756198883056641,
+            "k_cosine": 0.9356412291526794,
+            "v_cosine": 0.5884955525398254
+          },
+          {
+            "layer_idx": 14,
+            "k_l2": 886.3677978515625,
+            "v_l2": 520.8120727539062,
+            "k_rel_l2": 0.6338480114936829,
+            "v_rel_l2": 0.8861530423164368,
+            "k_cosine": 0.7835781574249268,
+            "v_cosine": 0.5759386420249939
+          },
+          {
+            "layer_idx": 15,
+            "k_l2": 794.8604736328125,
+            "v_l2": 554.8519287109375,
+            "k_rel_l2": 0.49924352765083313,
+            "v_rel_l2": 0.9201570153236389,
+            "k_cosine": 0.8689255118370056,
+            "v_cosine": 0.5279482007026672
+          },
+          {
+            "layer_idx": 16,
+            "k_l2": 1022.19189453125,
+            "v_l2": 582.1714477539062,
+            "k_rel_l2": 0.6536106467247009,
+            "v_rel_l2": 0.9227268695831299,
+            "k_cosine": 0.767630934715271,
+            "v_cosine": 0.5335922241210938
+          },
+          {
+            "layer_idx": 17,
+            "k_l2": 942.0650634765625,
+            "v_l2": 624.8364868164062,
+            "k_rel_l2": 0.6753190755844116,
+            "v_rel_l2": 0.9608033299446106,
+            "k_cosine": 0.7479986548423767,
+            "v_cosine": 0.5009783506393433
+          },
+          {
+            "layer_idx": 18,
+            "k_l2": 823.0242309570312,
+            "v_l2": 711.7825317382812,
+            "k_rel_l2": 0.5971555709838867,
+            "v_rel_l2": 1.0314081907272339,
+            "k_cosine": 0.8038435578346252,
+            "v_cosine": 0.3998368978500366
+          },
+          {
+            "layer_idx": 19,
+            "k_l2": 933.7258911132812,
+            "v_l2": 622.1713256835938,
+            "k_rel_l2": 0.41710159182548523,
+            "v_rel_l2": 0.9027172923088074,
+            "k_cosine": 0.9111381769180298,
+            "v_cosine": 0.5682194232940674
+          },
+          {
+            "layer_idx": 20,
+            "k_l2": 840.8297119140625,
+            "v_l2": 637.5870361328125,
+            "k_rel_l2": 0.6525757908821106,
+            "v_rel_l2": 0.8711804151535034,
+            "k_cosine": 0.7573301792144775,
+            "v_cosine": 0.5698252320289612
+          },
+          {
+            "layer_idx": 21,
+            "k_l2": 851.653564453125,
+            "v_l2": 641.3178100585938,
+            "k_rel_l2": 0.5672435164451599,
+            "v_rel_l2": 0.8050838112831116,
+            "k_cosine": 0.8198289275169373,
+            "v_cosine": 0.6434345841407776
+          },
+          {
+            "layer_idx": 22,
+            "k_l2": 846.7191772460938,
+            "v_l2": 568.3009643554688,
+            "k_rel_l2": 0.5673503875732422,
+            "v_rel_l2": 0.61342853307724,
+            "k_cosine": 0.8200809359550476,
+            "v_cosine": 0.8005732893943787
+          },
+          {
+            "layer_idx": 23,
+            "k_l2": 755.6070556640625,
+            "v_l2": 595.2022094726562,
+            "k_rel_l2": 0.5098773837089539,
+            "v_rel_l2": 0.5042058229446411,
+            "k_cosine": 0.8572534918785095,
+            "v_cosine": 0.8512991070747375
+          },
+          {
+            "layer_idx": 24,
+            "k_l2": 716.2144165039062,
+            "v_l2": 757.5397338867188,
+            "k_rel_l2": 0.5088876485824585,
+            "v_rel_l2": 0.5927520394325256,
+            "k_cosine": 0.860848605632782,
+            "v_cosine": 0.796733021736145
+          },
+          {
+            "layer_idx": 25,
+            "k_l2": 631.7775268554688,
+            "v_l2": 873.746337890625,
+            "k_rel_l2": 0.46027952432632446,
+            "v_rel_l2": 0.5080251693725586,
+            "k_cosine": 0.8880296945571899,
+            "v_cosine": 0.8308846354484558
+          },
+          {
+            "layer_idx": 26,
+            "k_l2": 729.0193481445312,
+            "v_l2": 1361.6275634765625,
+            "k_rel_l2": 0.5348081588745117,
+            "v_rel_l2": 0.4900967478752136,
+            "k_cosine": 0.8477123975753784,
+            "v_cosine": 0.8224001526832581
+          },
+          {
+            "layer_idx": 27,
+            "k_l2": 695.4108276367188,
+            "v_l2": 1589.9158935546875,
+            "k_rel_l2": 0.022389179095625877,
+            "v_rel_l2": 0.49770548939704895,
+            "k_cosine": 0.9997496008872986,
+            "v_cosine": 0.832510232925415
+          }
+        ],
+        "mean_k_rel_l2": 0.4152950994845363,
+        "mean_v_rel_l2": 0.6660447920272158,
+        "mean_k_cosine": 0.8849792778491974,
+        "mean_v_cosine": 0.7177645904677254,
+        "selected_count": 0
+      },
+      "naive_splice": {
+        "layers": [
+          {
+            "layer_idx": 0,
+            "k_l2": 0.01898357830941677,
+            "v_l2": 0.004241611808538437,
+            "k_rel_l2": 9.325575547336484e-07,
+            "v_rel_l2": 2.064182990579866e-05,
+            "k_cosine": 0.9999999403953552,
+            "v_cosine": 0.9999999403953552
+          },
+          {
+            "layer_idx": 1,
+            "k_l2": 102.18592071533203,
+            "v_l2": 19.8170166015625,
+            "k_rel_l2": 0.018951598554849625,
+            "v_rel_l2": 0.15111729502677917,
+            "k_cosine": 0.9998208284378052,
+            "v_cosine": 0.9873331785202026
+          },
+          {
+            "layer_idx": 2,
+            "k_l2": 192.0003204345703,
+            "v_l2": 38.433494567871094,
+            "k_rel_l2": 0.08312496542930603,
+            "v_rel_l2": 0.1718401163816452,
+            "k_cosine": 0.9965811371803284,
+            "v_cosine": 0.9829494953155518
+          },
+          {
+            "layer_idx": 3,
+            "k_l2": 234.9572296142578,
+            "v_l2": 78.6513671875,
+            "k_rel_l2": 0.05683460459113121,
+            "v_rel_l2": 0.3020835518836975,
+            "k_cosine": 0.9983890652656555,
+            "v_cosine": 0.9524956941604614
+          },
+          {
+            "layer_idx": 4,
+            "k_l2": 335.88494873046875,
+            "v_l2": 162.9976806640625,
+            "k_rel_l2": 0.25219523906707764,
+            "v_rel_l2": 0.4562602937221527,
+            "k_cosine": 0.9689362049102783,
+            "v_cosine": 0.8936264514923096
+          },
+          {
+            "layer_idx": 5,
+            "k_l2": 433.7439270019531,
+            "v_l2": 261.42279052734375,
+            "k_rel_l2": 0.31596505641937256,
+            "v_rel_l2": 0.5974003076553345,
+            "k_cosine": 0.952081024646759,
+            "v_cosine": 0.8141502141952515
+          },
+          {
+            "layer_idx": 6,
+            "k_l2": 468.1492919921875,
+            "v_l2": 262.3722839355469,
+            "k_rel_l2": 0.31634095311164856,
+            "v_rel_l2": 0.6740860342979431,
+            "k_cosine": 0.9497298002243042,
+            "v_cosine": 0.7584130764007568
+          },
+          {
+            "layer_idx": 7,
+            "k_l2": 552.3048706054688,
+            "v_l2": 296.98248291015625,
+            "k_rel_l2": 0.3506833612918854,
+            "v_rel_l2": 0.6701516509056091,
+            "k_cosine": 0.942281186580658,
+            "v_cosine": 0.7697369456291199
+          },
+          {
+            "layer_idx": 8,
+            "k_l2": 588.1506958007812,
+            "v_l2": 367.9696960449219,
+            "k_rel_l2": 0.4102008044719696,
+            "v_rel_l2": 0.7379627823829651,
+            "k_cosine": 0.9137040376663208,
+            "v_cosine": 0.7152440547943115
+          },
+          {
+            "layer_idx": 9,
+            "k_l2": 698.763916015625,
+            "v_l2": 468.64208984375,
+            "k_rel_l2": 0.47573530673980713,
+            "v_rel_l2": 0.8870826959609985,
+            "k_cosine": 0.8837626576423645,
+            "v_cosine": 0.581497073173523
+          },
+          {
+            "layer_idx": 10,
+            "k_l2": 643.81298828125,
+            "v_l2": 351.00970458984375,
+            "k_rel_l2": 0.44261327385902405,
+            "v_rel_l2": 0.8105891942977905,
+            "k_cosine": 0.8979788422584534,
+            "v_cosine": 0.6625517010688782
+          },
+          {
+            "layer_idx": 11,
+            "k_l2": 769.2057495117188,
+            "v_l2": 396.98541259765625,
+            "k_rel_l2": 0.5216673612594604,
+            "v_rel_l2": 0.7887917160987854,
+            "k_cosine": 0.8538362979888916,
+            "v_cosine": 0.6735718250274658
+          },
+          {
+            "layer_idx": 12,
+            "k_l2": 784.9561157226562,
+            "v_l2": 481.7931213378906,
+            "k_rel_l2": 0.5331612229347229,
+            "v_rel_l2": 0.8781211972236633,
+            "k_cosine": 0.8487106561660767,
+            "v_cosine": 0.5930699706077576
+          },
+          {
+            "layer_idx": 13,
+            "k_l2": 814.9054565429688,
+            "v_l2": 479.6583557128906,
+            "k_rel_l2": 0.3434070348739624,
+            "v_rel_l2": 0.87101811170578,
+            "k_cosine": 0.9396830201148987,
+            "v_cosine": 0.599012017250061
+          },
+          {
+            "layer_idx": 14,
+            "k_l2": 860.7435913085938,
+            "v_l2": 514.8592529296875,
+            "k_rel_l2": 0.6155239343643188,
+            "v_rel_l2": 0.8760244250297546,
+            "k_cosine": 0.7987816333770752,
+            "v_cosine": 0.5904070138931274
+          },
+          {
+            "layer_idx": 15,
+            "k_l2": 774.1737060546875,
+            "v_l2": 549.893310546875,
+            "k_rel_l2": 0.4862503707408905,
+            "v_rel_l2": 0.9119337201118469,
+            "k_cosine": 0.8763211965560913,
+            "v_cosine": 0.5425072312355042
+          },
+          {
+            "layer_idx": 16,
+            "k_l2": 991.0697631835938,
+            "v_l2": 574.0736083984375,
+            "k_rel_l2": 0.633710503578186,
+            "v_rel_l2": 0.9098920226097107,
+            "k_cosine": 0.7840337753295898,
+            "v_cosine": 0.5515731573104858
+          },
+          {
+            "layer_idx": 17,
+            "k_l2": 912.8130493164062,
+            "v_l2": 617.794189453125,
+            "k_rel_l2": 0.6543497443199158,
+            "v_rel_l2": 0.9499744772911072,
+            "k_cosine": 0.7664108872413635,
+            "v_cosine": 0.517572283744812
+          },
+          {
+            "layer_idx": 18,
+            "k_l2": 793.135009765625,
+            "v_l2": 698.2280883789062,
+            "k_rel_l2": 0.5754690766334534,
+            "v_rel_l2": 1.0117671489715576,
+            "k_cosine": 0.82068932056427,
+            "v_cosine": 0.4235236942768097
+          },
+          {
+            "layer_idx": 19,
+            "k_l2": 892.8572387695312,
+            "v_l2": 605.0217895507812,
+            "k_rel_l2": 0.39884528517723083,
+            "v_rel_l2": 0.8778347969055176,
+            "k_cosine": 0.9188917875289917,
+            "v_cosine": 0.589587390422821
+          },
+          {
+            "layer_idx": 20,
+            "k_l2": 809.96826171875,
+            "v_l2": 627.6250610351562,
+            "k_rel_l2": 0.628623902797699,
+            "v_rel_l2": 0.8575686812400818,
+            "k_cosine": 0.7790443897247314,
+            "v_cosine": 0.5882939696311951
+          },
+          {
+            "layer_idx": 21,
+            "k_l2": 822.0067749023438,
+            "v_l2": 629.9669799804688,
+            "k_rel_l2": 0.5474972724914551,
+            "v_rel_l2": 0.7908344864845276,
+            "k_cosine": 0.8369021415710449,
+            "v_cosine": 0.6600341200828552
+          },
+          {
+            "layer_idx": 22,
+            "k_l2": 802.8408813476562,
+            "v_l2": 554.5419311523438,
+            "k_rel_l2": 0.5379493832588196,
+            "v_rel_l2": 0.5985769629478455,
+            "k_cosine": 0.8431515097618103,
+            "v_cosine": 0.8125677108764648
+          },
+          {
+            "layer_idx": 23,
+            "k_l2": 714.4959716796875,
+            "v_l2": 572.9846801757812,
+            "k_rel_l2": 0.48213598132133484,
+            "v_rel_l2": 0.4853849709033966,
+            "k_cosine": 0.8768646121025085,
+            "v_cosine": 0.864396333694458
+          },
+          {
+            "layer_idx": 24,
+            "k_l2": 686.0308227539062,
+            "v_l2": 744.8609619140625,
+            "k_rel_l2": 0.48744145035743713,
+            "v_rel_l2": 0.5828313231468201,
+            "k_cosine": 0.8765040040016174,
+            "v_cosine": 0.8067189455032349
+          },
+          {
+            "layer_idx": 25,
+            "k_l2": 595.35595703125,
+            "v_l2": 857.0614013671875,
+            "k_rel_l2": 0.4337446987628937,
+            "v_rel_l2": 0.4983240067958832,
+            "k_cosine": 0.9037525653839111,
+            "v_cosine": 0.8405035138130188
+          },
+          {
+            "layer_idx": 26,
+            "k_l2": 691.47119140625,
+            "v_l2": 1349.6553955078125,
+            "k_rel_l2": 0.5072628259658813,
+            "v_rel_l2": 0.4857875406742096,
+            "k_cosine": 0.8682878613471985,
+            "v_cosine": 0.828859806060791
+          },
+          {
+            "layer_idx": 27,
+            "k_l2": 647.8696899414062,
+            "v_l2": 1514.6473388671875,
+            "k_rel_l2": 0.020858563482761383,
+            "v_rel_l2": 0.47414350509643555,
+            "k_cosine": 0.9997826218605042,
+            "v_cosine": 0.8394238352775574
+          }
+        ],
+        "mean_k_rel_l2": 0.39751945387193033,
+        "mean_v_rel_l2": 0.6538358449136338,
+        "mean_k_cosine": 0.8962468930653164,
+        "mean_v_cosine": 0.7299864515662193,
+        "selected_count": 0
+      },
+      "epic": {
+        "layers": [
+          {
+            "layer_idx": 0,
+            "k_l2": 0.02468755654990673,
+            "v_l2": 0.004241896327584982,
+            "k_rel_l2": 1.2127621857871418e-06,
+            "v_rel_l2": 2.0643214156734757e-05,
+            "k_cosine": 0.9999999403953552,
+            "v_cosine": 0.9999999403953552
+          },
+          {
+            "layer_idx": 1,
+            "k_l2": 89.62512969970703,
+            "v_l2": 17.268373489379883,
+            "k_rel_l2": 0.01662204973399639,
+            "v_rel_l2": 0.13168227672576904,
+            "k_cosine": 0.9998620748519897,
+            "v_cosine": 0.9911624789237976
+          },
+          {
+            "layer_idx": 2,
+            "k_l2": 176.9290313720703,
+            "v_l2": 33.291534423828125,
+            "k_rel_l2": 0.07659997045993805,
+            "v_rel_l2": 0.14884987473487854,
+            "k_cosine": 0.9971007704734802,
+            "v_cosine": 0.9877430200576782
+          },
+          {
+            "layer_idx": 3,
+            "k_l2": 218.7552490234375,
+            "v_l2": 74.08907318115234,
+            "k_rel_l2": 0.05291545391082764,
+            "v_rel_l2": 0.2845607399940491,
+            "k_cosine": 0.9986048936843872,
+            "v_cosine": 0.95953369140625
+          },
+          {
+            "layer_idx": 4,
+            "k_l2": 313.19085693359375,
+            "v_l2": 153.2006072998047,
+            "k_rel_l2": 0.2351556420326233,
+            "v_rel_l2": 0.42883649468421936,
+            "k_cosine": 0.9737040400505066,
+            "v_cosine": 0.9065005779266357
+          },
+          {
+            "layer_idx": 5,
+            "k_l2": 413.9176330566406,
+            "v_l2": 250.82559204101562,
+            "k_rel_l2": 0.3015224039554596,
+            "v_rel_l2": 0.5731837153434753,
+            "k_cosine": 0.957507312297821,
+            "v_cosine": 0.830456554889679
+          },
+          {
+            "layer_idx": 6,
+            "k_l2": 449.957275390625,
+            "v_l2": 253.3876953125,
+            "k_rel_l2": 0.3040481209754944,
+            "v_rel_l2": 0.651002824306488,
+            "k_cosine": 0.9539288878440857,
+            "v_cosine": 0.7761721014976501
+          },
+          {
+            "layer_idx": 7,
+            "k_l2": 532.7384643554688,
+            "v_l2": 282.9935302734375,
+            "k_rel_l2": 0.3382597863674164,
+            "v_rel_l2": 0.638585090637207,
+            "k_cosine": 0.9474875330924988,
+            "v_cosine": 0.7887128591537476
+          },
+          {
+            "layer_idx": 8,
+            "k_l2": 564.6921997070312,
+            "v_l2": 353.9645080566406,
+            "k_rel_l2": 0.39383986592292786,
+            "v_rel_l2": 0.7098754048347473,
+            "k_cosine": 0.9217200875282288,
+            "v_cosine": 0.7377836108207703
+          },
+          {
+            "layer_idx": 9,
+            "k_l2": 670.10009765625,
+            "v_l2": 448.4103088378906,
+            "k_rel_l2": 0.45622026920318604,
+            "v_rel_l2": 0.8487863540649414,
+            "k_cosine": 0.8954307436943054,
+            "v_cosine": 0.6147689819335938
+          },
+          {
+            "layer_idx": 10,
+            "k_l2": 617.6766357421875,
+            "v_l2": 335.7198181152344,
+            "k_rel_l2": 0.4246448576450348,
+            "v_rel_l2": 0.7752801179885864,
+            "k_cosine": 0.9071789383888245,
+            "v_cosine": 0.6916162967681885
+          },
+          {
+            "layer_idx": 11,
+            "k_l2": 737.5818481445312,
+            "v_l2": 380.1921691894531,
+            "k_rel_l2": 0.5002203583717346,
+            "v_rel_l2": 0.7554243206977844,
+            "k_cosine": 0.8667335510253906,
+            "v_cosine": 0.7022050023078918
+          },
+          {
+            "layer_idx": 12,
+            "k_l2": 752.440673828125,
+            "v_l2": 460.95245361328125,
+            "k_rel_l2": 0.5110759735107422,
+            "v_rel_l2": 0.8401367664337158,
+            "k_cosine": 0.8620354533195496,
+            "v_cosine": 0.6324374675750732
+          },
+          {
+            "layer_idx": 13,
+            "k_l2": 779.8406372070312,
+            "v_l2": 459.6909484863281,
+            "k_rel_l2": 0.3286304473876953,
+            "v_rel_l2": 0.834758996963501,
+            "k_cosine": 0.9447545409202576,
+            "v_cosine": 0.6384296417236328
+          },
+          {
+            "layer_idx": 14,
+            "k_l2": 817.0540161132812,
+            "v_l2": 488.4788513183594,
+            "k_rel_l2": 0.5842812061309814,
+            "v_rel_l2": 0.8311386108398438,
+            "k_cosine": 0.8189194202423096,
+            "v_cosine": 0.6364431977272034
+          },
+          {
+            "layer_idx": 15,
+            "k_l2": 735.8861083984375,
+            "v_l2": 526.637939453125,
+            "k_rel_l2": 0.4622023403644562,
+            "v_rel_l2": 0.873367428779602,
+            "k_cosine": 0.8884808421134949,
+            "v_cosine": 0.5858084559440613
+          },
+          {
+            "layer_idx": 16,
+            "k_l2": 927.8383178710938,
+            "v_l2": 551.3679809570312,
+            "k_rel_l2": 0.5932790040969849,
+            "v_rel_l2": 0.8739041686058044,
+            "k_cosine": 0.8119340538978577,
+            "v_cosine": 0.5913084745407104
+          },
+          {
+            "layer_idx": 17,
+            "k_l2": 865.5922241210938,
+            "v_l2": 593.8690795898438,
+            "k_rel_l2": 0.6204995512962341,
+            "v_rel_l2": 0.9131851196289062,
+            "k_cosine": 0.7914815545082092,
+            "v_cosine": 0.558356761932373
+          },
+          {
+            "layer_idx": 18,
+            "k_l2": 757.14697265625,
+            "v_l2": 673.1097412109375,
+            "k_rel_l2": 0.549357533454895,
+            "v_rel_l2": 0.9753694534301758,
+            "k_cosine": 0.8380454778671265,
+            "v_cosine": 0.47447469830513
+          },
+          {
+            "layer_idx": 19,
+            "k_l2": 842.8519287109375,
+            "v_l2": 580.3115234375,
+            "k_rel_l2": 0.37650758028030396,
+            "v_rel_l2": 0.8419823050498962,
+            "k_cosine": 0.9276120662689209,
+            "v_cosine": 0.6268791556358337
+          },
+          {
+            "layer_idx": 20,
+            "k_l2": 773.9592895507812,
+            "v_l2": 603.5648193359375,
+            "k_rel_l2": 0.6006770133972168,
+            "v_rel_l2": 0.8246934413909912,
+            "k_cosine": 0.7994710206985474,
+            "v_cosine": 0.6225746273994446
+          },
+          {
+            "layer_idx": 21,
+            "k_l2": 776.0009765625,
+            "v_l2": 604.1412353515625,
+            "k_rel_l2": 0.5168551802635193,
+            "v_rel_l2": 0.7584139108657837,
+            "k_cosine": 0.8571361899375916,
+            "v_cosine": 0.691547155380249
+          },
+          {
+            "layer_idx": 22,
+            "k_l2": 748.770263671875,
+            "v_l2": 527.208984375,
+            "k_rel_l2": 0.5017189979553223,
+            "v_rel_l2": 0.5690735578536987,
+            "k_cosine": 0.8676407933235168,
+            "v_cosine": 0.8307872414588928
+          },
+          {
+            "layer_idx": 23,
+            "k_l2": 669.9623413085938,
+            "v_l2": 544.078369140625,
+            "k_rel_l2": 0.45208504796028137,
+            "v_rel_l2": 0.46089795231819153,
+            "k_cosine": 0.8948236107826233,
+            "v_cosine": 0.877458393573761
+          },
+          {
+            "layer_idx": 24,
+            "k_l2": 655.6351928710938,
+            "v_l2": 714.5391235351562,
+            "k_rel_l2": 0.46584463119506836,
+            "v_rel_l2": 0.559105396270752,
+            "k_cosine": 0.889827311038971,
+            "v_cosine": 0.823100209236145
+          },
+          {
+            "layer_idx": 25,
+            "k_l2": 562.3767700195312,
+            "v_l2": 819.75341796875,
+            "k_rel_l2": 0.4097178280353546,
+            "v_rel_l2": 0.47663190960884094,
+            "k_cosine": 0.915929913520813,
+            "v_cosine": 0.8547530770301819
+          },
+          {
+            "layer_idx": 26,
+            "k_l2": 658.1622314453125,
+            "v_l2": 1301.0455322265625,
+            "k_rel_l2": 0.48282739520072937,
+            "v_rel_l2": 0.46829119324684143,
+            "k_cosine": 0.8849899172782898,
+            "v_cosine": 0.841601550579071
+          },
+          {
+            "layer_idx": 27,
+            "k_l2": 612.627197265625,
+            "v_l2": 1453.26220703125,
+            "k_rel_l2": 0.019723908975720406,
+            "v_rel_l2": 0.45492756366729736,
+            "k_cosine": 0.9998056888580322,
+            "v_cosine": 0.8530075550079346
+          }
+        ],
+        "mean_k_rel_l2": 0.37769048681594036,
+        "mean_v_rel_l2": 0.6250702011492909,
+        "mean_k_cosine": 0.9075766652822495,
+        "mean_v_cosine": 0.7544865278261048,
+        "selected_count": 165
+      },
+      "cache_blend": {
+        "layers": [
+          {
+            "layer_idx": 0,
+            "k_l2": 0.04899615794420242,
+            "v_l2": 0.0,
+            "k_rel_l2": 2.40690860664472e-06,
+            "v_rel_l2": 0.0,
+            "k_cosine": 0.9999999403953552,
+            "v_cosine": 0.9999999403953552
+          },
+          {
+            "layer_idx": 1,
+            "k_l2": 72.35034942626953,
+            "v_l2": 12.840105056762695,
+            "k_rel_l2": 0.013418235816061497,
+            "v_rel_l2": 0.09791392832994461,
+            "k_cosine": 0.9999100565910339,
+            "v_cosine": 0.995070219039917
+          },
+          {
+            "layer_idx": 2,
+            "k_l2": 162.15234375,
+            "v_l2": 29.741239547729492,
+            "k_rel_l2": 0.0702025294303894,
+            "v_rel_l2": 0.13297614455223083,
+            "k_cosine": 0.9975483417510986,
+            "v_cosine": 0.9900295734405518
+          },
+          {
+            "layer_idx": 3,
+            "k_l2": 203.67942810058594,
+            "v_l2": 67.92660522460938,
+            "k_rel_l2": 0.04926871135830879,
+            "v_rel_l2": 0.26089197397232056,
+            "k_cosine": 0.9987887144088745,
+            "v_cosine": 0.9660863876342773
+          },
+          {
+            "layer_idx": 4,
+            "k_l2": 305.3100891113281,
+            "v_l2": 148.7732391357422,
+            "k_rel_l2": 0.22923846542835236,
+            "v_rel_l2": 0.41644346714019775,
+            "k_cosine": 0.9747457504272461,
+            "v_cosine": 0.9120785593986511
+          },
+          {
+            "layer_idx": 5,
+            "k_l2": 399.6529846191406,
+            "v_l2": 242.4275360107422,
+            "k_rel_l2": 0.2911311686038971,
+            "v_rel_l2": 0.5539925694465637,
+            "k_cosine": 0.9599935412406921,
+            "v_cosine": 0.8433663249015808
+          },
+          {
+            "layer_idx": 6,
+            "k_l2": 435.8062744140625,
+            "v_l2": 245.17889404296875,
+            "k_rel_l2": 0.2944859266281128,
+            "v_rel_l2": 0.629912793636322,
+            "k_cosine": 0.9566087126731873,
+            "v_cosine": 0.7911156415939331
+          },
+          {
+            "layer_idx": 7,
+            "k_l2": 514.6082763671875,
+            "v_l2": 276.9781188964844,
+            "k_rel_l2": 0.3267481029033661,
+            "v_rel_l2": 0.6250110864639282,
+            "k_cosine": 0.9504722356796265,
+            "v_cosine": 0.7997193336486816
+          },
+          {
+            "layer_idx": 8,
+            "k_l2": 552.1442260742188,
+            "v_l2": 347.42681884765625,
+            "k_rel_l2": 0.38508838415145874,
+            "v_rel_l2": 0.6967641115188599,
+            "k_cosine": 0.9250361919403076,
+            "v_cosine": 0.7485584020614624
+          },
+          {
+            "layer_idx": 9,
+            "k_l2": 658.6922607421875,
+            "v_l2": 446.0558166503906,
+            "k_rel_l2": 0.44845354557037354,
+            "v_rel_l2": 0.8443295955657959,
+            "k_cosine": 0.8984811305999756,
+            "v_cosine": 0.6267414689064026
+          },
+          {
+            "layer_idx": 10,
+            "k_l2": 606.9359741210938,
+            "v_l2": 333.5730895996094,
+            "k_rel_l2": 0.4172607958316803,
+            "v_rel_l2": 0.7703226804733276,
+            "k_cosine": 0.9102298617362976,
+            "v_cosine": 0.6960139870643616
+          },
+          {
+            "layer_idx": 11,
+            "k_l2": 729.15283203125,
+            "v_l2": 378.3146667480469,
+            "k_rel_l2": 0.494503915309906,
+            "v_rel_l2": 0.751693844795227,
+            "k_cosine": 0.869746208190918,
+            "v_cosine": 0.7064123153686523
+          },
+          {
+            "layer_idx": 12,
+            "k_l2": 750.206787109375,
+            "v_l2": 465.56903076171875,
+            "k_rel_l2": 0.5095586180686951,
+            "v_rel_l2": 0.8485510349273682,
+            "k_cosine": 0.8628548383712769,
+            "v_cosine": 0.6278795003890991
+          },
+          {
+            "layer_idx": 13,
+            "k_l2": 781.0013427734375,
+            "v_l2": 463.3929443359375,
+            "k_rel_l2": 0.32911959290504456,
+            "v_rel_l2": 0.8414815068244934,
+            "k_cosine": 0.9446427822113037,
+            "v_cosine": 0.6323838233947754
+          },
+          {
+            "layer_idx": 14,
+            "k_l2": 824.366943359375,
+            "v_l2": 497.4012756347656,
+            "k_rel_l2": 0.5895107388496399,
+            "v_rel_l2": 0.8463199734687805,
+            "k_cosine": 0.8163520693778992,
+            "v_cosine": 0.6236903071403503
+          },
+          {
+            "layer_idx": 15,
+            "k_l2": 740.1961059570312,
+            "v_l2": 532.347900390625,
+            "k_rel_l2": 0.4649094045162201,
+            "v_rel_l2": 0.8828366994857788,
+            "k_cosine": 0.8869956731796265,
+            "v_cosine": 0.5793512463569641
+          },
+          {
+            "layer_idx": 16,
+            "k_l2": 946.326171875,
+            "v_l2": 555.5444946289062,
+            "k_rel_l2": 0.6051005125045776,
+            "v_rel_l2": 0.8805238604545593,
+            "k_cosine": 0.8045070767402649,
+            "v_cosine": 0.585466742515564
+          },
+          {
+            "layer_idx": 17,
+            "k_l2": 874.02880859375,
+            "v_l2": 597.5128784179688,
+            "k_rel_l2": 0.6265472769737244,
+            "v_rel_l2": 0.9187881350517273,
+            "k_cosine": 0.7875874042510986,
+            "v_cosine": 0.5539516806602478
+          },
+          {
+            "layer_idx": 18,
+            "k_l2": 762.4745483398438,
+            "v_l2": 681.5064697265625,
+            "k_rel_l2": 0.5532230138778687,
+            "v_rel_l2": 0.9875367283821106,
+            "k_cosine": 0.8354350924491882,
+            "v_cosine": 0.46307042241096497
+          },
+          {
+            "layer_idx": 19,
+            "k_l2": 854.6212768554688,
+            "v_l2": 584.2514038085938,
+            "k_rel_l2": 0.3817650377750397,
+            "v_rel_l2": 0.8476987481117249,
+            "k_cosine": 0.9258648753166199,
+            "v_cosine": 0.621884286403656
+          },
+          {
+            "layer_idx": 20,
+            "k_l2": 776.3873291015625,
+            "v_l2": 607.1398315429688,
+            "k_rel_l2": 0.6025614738464355,
+            "v_rel_l2": 0.8295782208442688,
+            "k_cosine": 0.7984159588813782,
+            "v_cosine": 0.620079517364502
+          },
+          {
+            "layer_idx": 21,
+            "k_l2": 784.677978515625,
+            "v_l2": 607.1539916992188,
+            "k_rel_l2": 0.5226344466209412,
+            "v_rel_l2": 0.7621960043907166,
+            "k_cosine": 0.8526632189750671,
+            "v_cosine": 0.6880613565444946
+          },
+          {
+            "layer_idx": 22,
+            "k_l2": 764.0254516601562,
+            "v_l2": 532.5269165039062,
+            "k_rel_l2": 0.5119408369064331,
+            "v_rel_l2": 0.5748137831687927,
+            "k_cosine": 0.8597017526626587,
+            "v_cosine": 0.8273574709892273
+          },
+          {
+            "layer_idx": 23,
+            "k_l2": 679.1532592773438,
+            "v_l2": 545.1744995117188,
+            "k_rel_l2": 0.45828700065612793,
+            "v_rel_l2": 0.46182647347450256,
+            "k_cosine": 0.8898958563804626,
+            "v_cosine": 0.8754156231880188
+          },
+          {
+            "layer_idx": 24,
+            "k_l2": 654.4717407226562,
+            "v_l2": 719.04052734375,
+            "k_rel_l2": 0.46501797437667847,
+            "v_rel_l2": 0.5626276135444641,
+            "k_cosine": 0.8886886239051819,
+            "v_cosine": 0.8200337886810303
+          },
+          {
+            "layer_idx": 25,
+            "k_l2": 567.0608520507812,
+            "v_l2": 831.5322265625,
+            "k_rel_l2": 0.41313040256500244,
+            "v_rel_l2": 0.4834805130958557,
+            "k_cosine": 0.9135046601295471,
+            "v_cosine": 0.8502267003059387
+          },
+          {
+            "layer_idx": 26,
+            "k_l2": 661.2457275390625,
+            "v_l2": 1316.4630126953125,
+            "k_rel_l2": 0.4850894510746002,
+            "v_rel_l2": 0.47384047508239746,
+            "k_cosine": 0.8806440830230713,
+            "v_cosine": 0.8381093144416809
+          },
+          {
+            "layer_idx": 27,
+            "k_l2": 620.5772094726562,
+            "v_l2": 1482.9412841796875,
+            "k_rel_l2": 0.019979864358901978,
+            "v_rel_l2": 0.46421825885772705,
+            "k_cosine": 0.9998006224632263,
+            "v_cosine": 0.8478548526763916
+          }
+        ],
+        "mean_k_rel_l2": 0.37707777977915874,
+        "mean_v_rel_l2": 0.6230917937521424,
+        "mean_k_cosine": 0.9067541169268745,
+        "mean_v_cosine": 0.7546431709613118,
+        "selected_count": 165
+      },
+      "cache_clip": {
+        "layers": [
+          {
+            "layer_idx": 0,
+            "k_l2": 0.023680493235588074,
+            "v_l2": 0.004241896327584982,
+            "k_rel_l2": 1.163290789918392e-06,
+            "v_rel_l2": 2.0643214156734757e-05,
+            "k_cosine": 0.9999999403953552,
+            "v_cosine": 0.9999999403953552
+          },
+          {
+            "layer_idx": 1,
+            "k_l2": 93.43441009521484,
+            "v_l2": 17.868345260620117,
+            "k_rel_l2": 0.017328526824712753,
+            "v_rel_l2": 0.13625743985176086,
+            "k_cosine": 0.9998501539230347,
+            "v_cosine": 0.9904136657714844
+          },
+          {
+            "layer_idx": 2,
+            "k_l2": 179.93359375,
+            "v_l2": 34.431880950927734,
+            "k_rel_l2": 0.07790077477693558,
+            "v_rel_l2": 0.15394848585128784,
+            "k_cosine": 0.9969987273216248,
+            "v_cosine": 0.9869325160980225
+          },
+          {
+            "layer_idx": 3,
+            "k_l2": 220.08270263671875,
+            "v_l2": 73.56434631347656,
+            "k_rel_l2": 0.05323655530810356,
+            "v_rel_l2": 0.28254538774490356,
+            "k_cosine": 0.9985872507095337,
+            "v_cosine": 0.9593843817710876
+          },
+          {
+            "layer_idx": 4,
+            "k_l2": 316.67108154296875,
+            "v_l2": 154.2523651123047,
+            "k_rel_l2": 0.2377687245607376,
+            "v_rel_l2": 0.43178054690361023,
+            "k_cosine": 0.9729215502738953,
+            "v_cosine": 0.9053446650505066
+          },
+          {
+            "layer_idx": 5,
+            "k_l2": 414.32177734375,
+            "v_l2": 250.1424102783203,
+            "k_rel_l2": 0.30181679129600525,
+            "v_rel_l2": 0.5716225504875183,
+            "k_cosine": 0.9572017192840576,
+            "v_cosine": 0.8315728306770325
+          },
+          {
+            "layer_idx": 6,
+            "k_l2": 449.4258728027344,
+            "v_l2": 252.16363525390625,
+            "k_rel_l2": 0.30368906259536743,
+            "v_rel_l2": 0.6478579640388489,
+            "k_cosine": 0.9539554715156555,
+            "v_cosine": 0.7784168720245361
+          },
+          {
+            "layer_idx": 7,
+            "k_l2": 532.1331176757812,
+            "v_l2": 283.7391662597656,
+            "k_rel_l2": 0.3378754258155823,
+            "v_rel_l2": 0.6402676105499268,
+            "k_cosine": 0.9473361968994141,
+            "v_cosine": 0.7891961336135864
+          },
+          {
+            "layer_idx": 8,
+            "k_l2": 565.586669921875,
+            "v_l2": 354.2828674316406,
+            "k_rel_l2": 0.3944637179374695,
+            "v_rel_l2": 0.7105138897895813,
+            "k_cosine": 0.9211989641189575,
+            "v_cosine": 0.7379817366600037
+          },
+          {
+            "layer_idx": 9,
+            "k_l2": 670.9298706054688,
+            "v_l2": 447.52728271484375,
+            "k_rel_l2": 0.4567852020263672,
+            "v_rel_l2": 0.8471149206161499,
+            "k_cosine": 0.8946657180786133,
+            "v_cosine": 0.6169338822364807
+          },
+          {
+            "layer_idx": 10,
+            "k_l2": 619.0469360351562,
+            "v_l2": 336.4408874511719,
+            "k_rel_l2": 0.42558690905570984,
+            "v_rel_l2": 0.7769452929496765,
+            "k_cosine": 0.9066843390464783,
+            "v_cosine": 0.6900625228881836
+          },
+          {
+            "layer_idx": 11,
+            "k_l2": 740.1201171875,
+            "v_l2": 381.09912109375,
+            "k_rel_l2": 0.5019418001174927,
+            "v_rel_l2": 0.7572264075279236,
+            "k_cosine": 0.8657109141349792,
+            "v_cosine": 0.7005752921104431
+          },
+          {
+            "layer_idx": 12,
+            "k_l2": 755.7471313476562,
+            "v_l2": 462.908203125,
+            "k_rel_l2": 0.5133217573165894,
+            "v_rel_l2": 0.8437013626098633,
+            "k_cosine": 0.8606676459312439,
+            "v_cosine": 0.6286678910255432
+          },
+          {
+            "layer_idx": 13,
+            "k_l2": 783.538818359375,
+            "v_l2": 461.06109619140625,
+            "k_rel_l2": 0.33018890023231506,
+            "v_rel_l2": 0.8372470736503601,
+            "k_cosine": 0.9442311525344849,
+            "v_cosine": 0.6345480680465698
+          },
+          {
+            "layer_idx": 14,
+            "k_l2": 822.9503784179688,
+            "v_l2": 492.1643981933594,
+            "k_rel_l2": 0.5884977579116821,
+            "v_rel_l2": 0.8374095559120178,
+            "k_cosine": 0.8165640830993652,
+            "v_cosine": 0.630565881729126
+          },
+          {
+            "layer_idx": 15,
+            "k_l2": 739.4286499023438,
+            "v_l2": 526.4202270507812,
+            "k_rel_l2": 0.4644273817539215,
+            "v_rel_l2": 0.8730063438415527,
+            "k_cosine": 0.8873528242111206,
+            "v_cosine": 0.5859976410865784
+          },
+          {
+            "layer_idx": 16,
+            "k_l2": 937.4403686523438,
+            "v_l2": 553.0773315429688,
+            "k_rel_l2": 0.5994187593460083,
+            "v_rel_l2": 0.876613438129425,
+            "k_cosine": 0.8079685568809509,
+            "v_cosine": 0.5890352129936218
+          },
+          {
+            "layer_idx": 17,
+            "k_l2": 870.0445556640625,
+            "v_l2": 594.5928344726562,
+            "k_rel_l2": 0.623691201210022,
+            "v_rel_l2": 0.9142980575561523,
+            "k_cosine": 0.7890812158584595,
+            "v_cosine": 0.5575966835021973
+          },
+          {
+            "layer_idx": 18,
+            "k_l2": 759.234130859375,
+            "v_l2": 672.0484008789062,
+            "k_rel_l2": 0.5508719086647034,
+            "v_rel_l2": 0.9738314747810364,
+            "k_cosine": 0.8370683193206787,
+            "v_cosine": 0.4759959578514099
+          },
+          {
+            "layer_idx": 19,
+            "k_l2": 849.0252685546875,
+            "v_l2": 581.4633178710938,
+            "k_rel_l2": 0.3792652487754822,
+            "v_rel_l2": 0.8436534404754639,
+            "k_cosine": 0.9266871809959412,
+            "v_cosine": 0.624701201915741
+          },
+          {
+            "layer_idx": 20,
+            "k_l2": 775.96337890625,
+            "v_l2": 603.921142578125,
+            "k_rel_l2": 0.6022323966026306,
+            "v_rel_l2": 0.8251803517341614,
+            "k_cosine": 0.7983492016792297,
+            "v_cosine": 0.6229524612426758
+          },
+          {
+            "layer_idx": 21,
+            "k_l2": 782.2968139648438,
+            "v_l2": 604.700439453125,
+            "k_rel_l2": 0.5210484862327576,
+            "v_rel_l2": 0.7591158747673035,
+            "k_cosine": 0.8544797897338867,
+            "v_cosine": 0.6904650926589966
+          },
+          {
+            "layer_idx": 22,
+            "k_l2": 758.033447265625,
+            "v_l2": 530.5841064453125,
+            "k_rel_l2": 0.5079258680343628,
+            "v_rel_l2": 0.5727166533470154,
+            "k_cosine": 0.8636646866798401,
+            "v_cosine": 0.8292852640151978
+          },
+          {
+            "layer_idx": 23,
+            "k_l2": 676.74609375,
+            "v_l2": 545.8058471679688,
+            "k_rel_l2": 0.45666268467903137,
+            "v_rel_l2": 0.46236130595207214,
+            "k_cosine": 0.8920437097549438,
+            "v_cosine": 0.8772194981575012
+          },
+          {
+            "layer_idx": 24,
+            "k_l2": 657.900634765625,
+            "v_l2": 714.251708984375,
+            "k_rel_l2": 0.46745428442955017,
+            "v_rel_l2": 0.5588805079460144,
+            "k_cosine": 0.8887648582458496,
+            "v_cosine": 0.8225780129432678
+          },
+          {
+            "layer_idx": 25,
+            "k_l2": 567.0859985351562,
+            "v_l2": 820.4701538085938,
+            "k_rel_l2": 0.4131487011909485,
+            "v_rel_l2": 0.4770486354827881,
+            "k_cosine": 0.9142900109291077,
+            "v_cosine": 0.8536410927772522
+          },
+          {
+            "layer_idx": 26,
+            "k_l2": 662.158935546875,
+            "v_l2": 1302.086181640625,
+            "k_rel_l2": 0.4857593774795532,
+            "v_rel_l2": 0.46866574883461,
+            "k_cosine": 0.8831678032875061,
+            "v_cosine": 0.8411419987678528
+          },
+          {
+            "layer_idx": 27,
+            "k_l2": 618.9888916015625,
+            "v_l2": 1457.4410400390625,
+            "k_rel_l2": 0.01992872729897499,
+            "v_rel_l2": 0.45623570680618286,
+            "k_cosine": 0.9998015761375427,
+            "v_cosine": 0.8522644639015198
+          }
+        ],
+        "mean_k_rel_l2": 0.3797227890987074,
+        "mean_v_rel_l2": 0.6262880954054059,
+        "mean_k_cosine": 0.906403341463634,
+        "mean_v_cosine": 0.7536953879254205,
+        "selected_count": 165
+      }
+    },
+    "selection_overlap": {
+      "cache_blend_vs_cache_clip_jaccard": 0.10367892976588629,
+      "cache_blend_vs_epic_jaccard": 0.14583333333333334
+    }
+  },
+  "pareto": {
+    "ratios": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "oracle_ttft_ms": 2951.300853998873,
+    "points": [
+      {
+        "strategy": "epic",
+        "ratio": 0.0,
+        "ttft_ms": 151.72083300240047,
+        "speedup_vs_full": 19.452179345417772,
+        "f1": 0.43333333333333335,
+        "contains": 0.75,
+        "top1_match": 0.5,
+        "kl_divergence": 1.6509063447241086
+      },
+      {
+        "strategy": "epic",
+        "ratio": 0.05,
+        "ttft_ms": 304.32857325195073,
+        "speedup_vs_full": 9.697744850121317,
+        "f1": 0.31212121212121213,
+        "contains": 0.75,
+        "top1_match": 0.25,
+        "kl_divergence": 0.7504244261691149
+      },
+      {
+        "strategy": "epic",
+        "ratio": 0.1,
+        "ttft_ms": 459.4936877492728,
+        "speedup_vs_full": 6.422941016785587,
+        "f1": 0.2505827505827506,
+        "contains": 0.75,
+        "top1_match": 0.5,
+        "kl_divergence": 0.6046980094907227
+      },
+      {
+        "strategy": "epic",
+        "ratio": 0.15,
+        "ttft_ms": 674.3685409992395,
+        "speedup_vs_full": 4.376391653183895,
+        "f1": 0.20664335664335665,
+        "contains": 1.0,
+        "top1_match": 0.75,
+        "kl_divergence": 0.31838278516580304
+      },
+      {
+        "strategy": "epic",
+        "ratio": 0.2,
+        "ttft_ms": 623.404479749297,
+        "speedup_vs_full": 4.734166901055544,
+        "f1": 0.35058275058275057,
+        "contains": 1.0,
+        "top1_match": 0.5,
+        "kl_divergence": 0.5109763107181765
+      },
+      {
+        "strategy": "epic",
+        "ratio": 0.3,
+        "ttft_ms": 914.3280944990693,
+        "speedup_vs_full": 3.2278356880369024,
+        "f1": 0.35058275058275057,
+        "contains": 1.0,
+        "top1_match": 1.0,
+        "kl_divergence": 0.2705737251871768
+      },
+      {
+        "strategy": "cache_blend",
+        "ratio": 0.0,
+        "ttft_ms": 166.15209324754687,
+        "speedup_vs_full": 17.762646237635934,
+        "f1": 0.43333333333333335,
+        "contains": 0.75,
+        "top1_match": 0.5,
+        "kl_divergence": 1.6509063447241086
+      },
+      {
+        "strategy": "cache_blend",
+        "ratio": 0.05,
+        "ttft_ms": 381.7479477484085,
+        "speedup_vs_full": 7.731019567769706,
+        "f1": 0.31212121212121213,
+        "contains": 0.75,
+        "top1_match": 0.25,
+        "kl_divergence": 0.9415174817537174
+      },
+      {
+        "strategy": "cache_blend",
+        "ratio": 0.1,
+        "ttft_ms": 520.6087502474475,
+        "speedup_vs_full": 5.668942084811498,
+        "f1": 0.31212121212121213,
+        "contains": 0.75,
+        "top1_match": 0.25,
+        "kl_divergence": 0.9471762014569688
+      },
+      {
+        "strategy": "cache_blend",
+        "ratio": 0.15,
+        "ttft_ms": 634.4049369972709,
+        "speedup_vs_full": 4.652077375008778,
+        "f1": 0.31212121212121213,
+        "contains": 0.75,
+        "top1_match": 0.0,
+        "kl_divergence": 0.9342934848748823
+      },
+      {
+        "strategy": "cache_blend",
+        "ratio": 0.2,
+        "ttft_ms": 731.6471250014729,
+        "speedup_vs_full": 4.0337763289822695,
+        "f1": 0.2505827505827506,
+        "contains": 0.75,
+        "top1_match": 0.25,
+        "kl_divergence": 0.5047471397506181
+      },
+      {
+        "strategy": "cache_blend",
+        "ratio": 0.3,
+        "ttft_ms": 990.0334269996165,
+        "speedup_vs_full": 2.9810113209440314,
+        "f1": 0.18904428904428905,
+        "contains": 1.0,
+        "top1_match": 0.75,
+        "kl_divergence": 0.5475299706270103
+      },
+      {
+        "strategy": "cache_clip",
+        "ratio": 0.0,
+        "ttft_ms": 357.13832274996093,
+        "speedup_vs_full": 8.263747310212723,
+        "f1": 0.43333333333333335,
+        "contains": 0.75,
+        "top1_match": 0.5,
+        "kl_divergence": 1.6509063447241086
+      },
+      {
+        "strategy": "cache_clip",
+        "ratio": 0.05,
+        "ttft_ms": 477.6706765005656,
+        "speedup_vs_full": 6.178526334545425,
+        "f1": 0.32916666666666666,
+        "contains": 0.75,
+        "top1_match": 0.75,
+        "kl_divergence": 1.2048506570075181
+      },
+      {
+        "strategy": "cache_clip",
+        "ratio": 0.1,
+        "ttft_ms": 626.9518642511684,
+        "speedup_vs_full": 4.707380298683549,
+        "f1": 0.20795454545454545,
+        "contains": 0.75,
+        "top1_match": 0.25,
+        "kl_divergence": 1.1967947127891878
+      },
+      {
+        "strategy": "cache_clip",
+        "ratio": 0.15,
+        "ttft_ms": 788.447686998552,
+        "speedup_vs_full": 3.743179037323111,
+        "f1": 0.12937062937062938,
+        "contains": 0.75,
+        "top1_match": 0.75,
+        "kl_divergence": 0.6060635191414425
+      },
+      {
+        "strategy": "cache_clip",
+        "ratio": 0.2,
+        "ttft_ms": 801.5934482482407,
+        "speedup_vs_full": 3.6817926349678727,
+        "f1": 0.12937062937062938,
+        "contains": 0.75,
+        "top1_match": 0.75,
+        "kl_divergence": 0.5316222194105723
+      },
+      {
+        "strategy": "cache_clip",
+        "ratio": 0.3,
+        "ttft_ms": 1079.5005415020569,
+        "speedup_vs_full": 2.7339503228894397,
+        "f1": 0.35058275058275057,
+        "contains": 1.0,
+        "top1_match": 1.0,
+        "kl_divergence": 0.32761026026551116
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+[project]
+name = "rag-swarm"
+version = "0.1.0"
+description = "Non-prefix KV cache reuse and prefill optimization for RAG on Apple MLX"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlx>=0.22.0",
+    "mlx-lm>=0.22.0",
+    "fastembed>=0.5.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.9.0",
+    "rich>=13.9.0",
+    "typer>=0.12.0",
+    "pydantic>=2.9.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+rag-kv = "rag_kv.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_kv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
