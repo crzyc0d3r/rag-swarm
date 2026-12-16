@@ -1,4 +1,4 @@
-# rag-swarm (`rag-kv`)
+# RAG Swarm | KV cache reuse on Apple Silicon
 
 Clean-room **Apple MLX** implementation and benchmark suite for **Part 12: Why RAG Latency Is a Prefill Problem, Not a Retrieval Problem** (*Building RAG Systems*).
 
@@ -8,60 +8,28 @@ It pairs a full local RAG retrieval pipeline (`fastembed` dense embeddings + Num
 
 ## Why Prefill Dominates RAG Latency
 
-In production RAG, teams often optimize vector retrieval, yet retrieval takes **tens of milliseconds** while LLM **prefill** processes 4k–16k retrieved tokens through $O(T^2)$ self-attention across every layer and head—taking **seconds** before the first token appears (`TTFT`).
+In the [saved benchmark](reports/live_benchmark/report.md), retrieval took
+101.7 ms and full prefill took 2,416.5 ms. Prefill accounts for 96% of the
+time to first token in that run. Standard dense self-attention has a
+quadratic term $`O(T^2)`$ in the prompt length $`T`$.
 
-Standard **prefix caching** (paged 16-token blocks keyed by chained SHA-256 hashes of all preceding tokens) preserves exact output parity, but breaks whenever retrieved chunks change or reorder across requests. Non-prefix chunk KV reuse solves this by precomputing canonical chunk KV states once, re-indexing Rotary Position Embeddings (`RoPE`) to each chunk's target offset at query time, and selectively recomputing only the small fraction of tokens needed to restore cross-chunk attention.
+A prefix cache reuses complete 16-token blocks up to the first mismatch.
+Reordering retrieved chunks can invalidate the entire suffix. The other
+strategies cache chunks separately, rotate keys to their new positions and
+choose how many tokens to recompute to recover cross-chunk attention.
+The benchmark tracks answer quality alongside latency.
 
 ---
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    subgraph Offline["Offline Ingestion and Pre-Warm"]
-        DOCS["Source Docs (.txt and .md)"] --> CHUNK["chunk_document (Char + Overlap)"]
-        CHUNK --> EMB1["FastEmbedder (BAAI/bge-small-en-v1.5)"]
-        EMB1 --> VEC["VectorIndex (Normalized Cosine Matrix)"]
-        CHUNK --> ASM1["PromptAssembler (Isolated Chunk Tokens)"]
-        ASM1 --> PRECOMP["MLXModelAdapter.layer_forward_pre_rope (Shared System Prefix)"]
-        PRECOMP --> STORE["Two-Tier ChunkKVStore (RAM LRU + .safetensors Disk)"]
-    end
-
-    subgraph Online["Online Query and Selective Prefill"]
-        Q["User Query"] --> EMB2["Query Embed"]
-        EMB2 --> SEARCH["Cosine Search"]
-        SEARCH --> RERANK["FastCrossEncoderReranker"]
-        RERANK --> ASM2["PromptAssembler (Exact Token Spans)"]
-        ASM2 --> ROUTER["SelectivePrefillEngine (6 Strategies)"]
-        STORE -->|"Load Pre-RoPE K_raw and V"| ROPE["apply_rope_contiguous (Target Offset)"]
-        ROPE --> ROUTER
-        ROUTER -->|"Sparse Causal Selective Forward"| KVC["MLX KVCache"]
-        KVC --> DEC["decode_greedy (Autoregressive Output)"]
-    end
-```
+![RAG Swarm | KV cache reuse on Apple Silicon · Architecture and data flow](docs/architecture.svg)
 
 ---
 
 ## Prefix Caching Failure vs. Selective KV Recomputation
 
-```mermaid
-flowchart TD
-    REQ["Assembled RAG Prompt: System Prefix + Chunks C0..Ck + Query"] --> CHOICE{"Prefill Strategy"}
-
-    CHOICE -->|"full_prefill"| FULL["Recompute All T Tokens Across All Layers (Oracle)"]
-    CHOICE -->|"prefix_cache"| PFX["Chained SHA-256 over 16-Token Paged Blocks"]
-    PFX -->|"Reordered Chunks"| MISS["Prefix Hash Breaks at First Changed Block (2.3% Hit)"]
-    PFX -->|"Identical Leading Chunks"| HIT["Reuse Matching Prefix Blocks (80.9% Hit)"]
-
-    CHOICE -->|"Non-Prefix Reuse"| LOAD["Load Shared-Prefix-Conditioned Chunks and Re-Index Pre-RoPE K_raw"]
-    LOAD --> C0["Chunk 0 Matches Oracle Exactly (No Preceding Chunk Drift)"]
-    LOAD --> C1["Chunks 1..k Need Cross-Chunk Attention Restoration"]
-
-    C1 -->|"naive_splice (0%)"| NS["Recompute Query Only (Fastest, Quality Drops on Multi-Hop)"]
-    C1 -->|"epic (Boundary)"| EP["Recompute Leading/Trailing Tokens of Chunks 1..k (Zero Select Overhead)"]
-    C1 -->|"cache_blend (HKVD)"| CB["Run Layer 0 -> Score Layer-1 V Deviation -> Gradual Filter Layers 2..L-1"]
-    C1 -->|"cache_clip (Aux 0.5B)"| CC["Aux 0.5B Last-Layer Attn Scores -> Sliding-Window Token Selection"]
-```
+![How prefix caching and selective key and value recomputation handle a retrieved prompt.](docs/cache-reuse.svg)
 
 ---
 
@@ -69,32 +37,34 @@ flowchart TD
 
 | Strategy | Key | Reuse Mechanism | Token Selector | Extra Overhead | Best Fit |
 |---|---|---|---|---|---|
-| Full Prefill | `full_prefill` | None (oracle baseline) | All $T$ tokens | None | Ground-truth quality & latency baseline |
+| Full Prefill | `full_prefill` | None (oracle baseline) | All $`T`$ tokens | None | Ground-truth quality & latency baseline |
 | Paged Prefix Cache | `prefix_cache` | 16-token chained SHA-256 blocks | Unmatched suffix | Block hash lookup | Shared system prompts or static prefixes |
 | Naive Splice | `naive_splice` | Shared-prefix chunks + RoPE re-indexing | Query tokens only | KV load + RoPE | Isolated single-chunk lookups |
 | EPIC (LegoLink) | `epic` | Precomputed chunks + boundary recompute | Leading/trailing chunk tokens | Negligible | Lowest-overhead cross-chunk restoration |
-| CacheBlend (HKVD) | `cache_blend` | Layer-1 High KV Deviation + gradual filter | Top-$r$ V-deviation tokens | Layer 0 on chunks `1..k` + Layer 1 V-proj | Strong speed/accuracy balance without aux model |
-| CacheClip | `cache_clip` | Auxiliary model attention + window grouping | Top-$r$ sliding windows (`0.5B` aux) | Aux `0.5B` forward pass | Cross-chunk retrieval attention routing |
+| CacheBlend (HKVD) | `cache_blend` | Layer-1 High KV Deviation + gradual filter | Top $`r`$ V-deviation tokens | Layer 0 on chunks `1..k` + Layer 1 V-proj | Strong speed/accuracy balance without aux model |
+| CacheClip | `cache_clip` | Auxiliary model attention + window grouping | Top $`r`$ sliding windows (`0.5B` aux) | Aux `0.5B` forward pass | Cross-chunk retrieval attention routing |
 
 ---
 
 ## Core Engineering Mechanics
 
 ### 1. KV Cache Memory Footprint
-Per-request KV cache memory scales linearly with sequence length $T$:
+For $`L`$ layers, $`H_{\mathrm{kv}}`$ key/value heads, head dimension $`d_h`$ and $`b`$ bytes per element, storing keys and values for $`T`$ tokens takes the following number of bytes.
 
-$$M = 2 \cdot L \cdot H_{kv} \cdot d_h \cdot T \cdot b$$
+```math
+M = 2 \cdot L \cdot H_{\mathrm{kv}} \cdot d_h \cdot T \cdot b
+```
 
-For the default `Qwen2.5-7B-Instruct-4bit` geometry ($L = 28$, $H_{kv} = 4$, $d_h = 128$, `fp16` $b = 2$ bytes), `7,430` tokens consume **406.3 MB** of KV cache per request (and a 32-layer, 32-head, `head_dim=128` model at 8,000 tokens requires ~4.0 GiB).
+For the default `Qwen2.5-7B-Instruct-4bit` geometry ($`L = 28`$, $`H_{\mathrm{kv}} = 4`$, $`d_h = 128`$, `fp16` $`b = 2`$ bytes), `7,430` tokens consume **406.3 MiB** (426,065,920 bytes) of KV cache per request. With 32 layers, 32 KV heads and the same head dimension and precision, 8,000 tokens require about **3.91 GiB**.
 
 ### 2. Canonical Pre-RoPE Storage & Exact RoPE Re-Indexing
-Chunks are precomputed once and persisted in [kv_store.py](src/rag_kv/kv_store.py) (`ChunkKVStore`: bounded RAM LRU + `.safetensors` disk backing) as **pre-RoPE keys** ($K_{\text{raw}}$) and values ($V$). At query time, `apply_rope_contiguous` in [model_adapter.py](src/rag_kv/model_adapter.py) rotates $K_{\text{raw}}$ directly to each chunk's target prompt offset $s_c$, while [rope.py](src/rag_kv/rope.py) provides `apply_rope_at_positions` for arbitrary sparse token indices and `shift_rope_keys` for constant-offset key shifts without double-rotating RoPE.
+Chunks are precomputed once and persisted in [kv_store.py](src/rag_kv/kv_store.py) (`ChunkKVStore`: bounded RAM LRU + `.safetensors` disk backing) as **pre-RoPE keys** ($`K_{\text{raw}}`$) and values ($`V`$). At query time, `apply_rope_contiguous` in [model_adapter.py](src/rag_kv/model_adapter.py) rotates $`K_{\text{raw}}`$ directly to each chunk's target prompt offset $`s_c`$, while [rope.py](src/rag_kv/rope.py) provides `apply_rope_at_positions` for arbitrary sparse token indices and `shift_rope_keys` for constant-offset key shifts without double-rotating RoPE.
 
 ### 3. Shared System-Prefix Conditioning (Attention-Sink Elimination)
 Precomputing chunks in isolation creates an artificial **attention sink** at token 0 of every chunk. `Precompute` conditions every chunk on the cached system-prompt prefix (`shared_prefix_precompute=True`), ensuring Chunk 0 matches `full_prefill` to numerical precision and preventing multi-sink drift in deeper layers.
 
 ### 4. Why CacheBlend Measures HKVD at Layer 1
-At Layer 0, hidden states are raw token embeddings independent of preceding chunks, so $V_0$ deviation is ~0. `SelectivePrefillEngine` runs Layer 0 across `chunks[1:] + query`, computes token-wise $L_2$ value deviation $\|V_1^{\text{new}} - V_1^{\text{cached}}\|_2$ at Layer 1, and optionally applies gradual filtering at Layer 2 (`gradual_filter=True`).
+At Layer 0, hidden states are raw token embeddings independent of preceding chunks, so $`V_0`$ deviation is approximately zero. `SelectivePrefillEngine` runs Layer 0 across `chunks[1:] + query`, computes token-wise $`L_2`$ value deviation $`\|V_1^{\text{new}} - V_1^{\text{cached}}\|_2`$ at Layer 1, and optionally applies gradual filtering at Layer 2 (`gradual_filter=True`).
 
 ### 5. Token-Boundary-Safe Prompt Assembly
 `PromptAssembler` in [pipeline.py](src/rag_kv/pipeline.py) tokenizes the system prefix, each chunk (wrapped in `"\n---\n" + chunk + "\n"`), and the user query independently (`add_special_tokens=False`) and concatenates token IDs directly—eliminating BPE cross-boundary token merges.
